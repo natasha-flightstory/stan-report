@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DOAC Circle — Community Analysis Report v3</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+:root{--primary:#4F46E5;--secondary:#7C3AED;--accent:#EC4899;
+  --green:#22C55E;--red:#EF4444;--grey:#94A3B8;
+  --bg:#F0F0FA;--surface:#FFFFFF;--border:#E0E0F0;--text:#1E1B4B;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+.postlink{color:var(--primary);font-size:.8rem}
+.header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:52px 40px;text-align:center}
+.header h1{font-size:2.1rem;font-weight:700;margin-bottom:8px}
+.header .sub{font-size:1rem;opacity:.85;margin-top:4px}
+.header .meta{margin-top:14px;font-size:.85rem;opacity:.7}
+.toc{background:var(--surface);border-radius:12px;padding:24px 32px;margin:28px auto;max-width:1200px;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.toc h3{font-size:.95rem;font-weight:700;color:var(--primary);margin-bottom:12px}
+.toc ol{padding-left:22px;column-count:2;column-gap:32px;font-size:.88rem;line-height:2}
+.toc a{color:var(--primary)}
+.container{max-width:1200px;margin:0 auto;padding:0 24px 32px}
+.section{background:var(--surface);border-radius:12px;box-shadow:0 1px 5px rgba(0,0,0,.08);padding:28px 32px;margin-bottom:28px}
+.section h2{font-size:1.25rem;font-weight:700;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:22px}
+.section h3{font-size:1rem;font-weight:600;margin:22px 0 10px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;margin-bottom:8px}
+.stat-card{background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:10px;padding:20px 14px;text-align:center;color:#fff}
+.stat-icon{font-size:1.6rem;margin-bottom:6px}
+.stat-value{font-size:1.75rem;font-weight:700;line-height:1.1}
+.stat-label{font-size:.75rem;opacity:.85;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+.chart-card{background:var(--bg);border-radius:8px;padding:12px;border:1px solid var(--border);margin-bottom:20px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.table-wrapper{overflow-x:auto;border-radius:8px;border:1px solid var(--border)}
+.data-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.data-table th{background:var(--primary);color:#fff;padding:10px 12px;text-align:left;font-weight:600;white-space:nowrap}
+.data-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:#F5F5FF}
+.data-table td.num{text-align:right;white-space:nowrap}
+.data-table td.nowrap{white-space:nowrap}
+.data-table td.author{white-space:nowrap;font-size:.8rem;font-weight:600;color:var(--secondary);max-width:130px}
+.data-table td.content-cell{max-width:260px;font-size:.81rem;line-height:1.4}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;background:#EEF2FF;color:var(--primary);font-size:.72rem;font-weight:600;white-space:nowrap}
+.type-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}
+.type-table th{background:var(--bg);padding:10px 14px;text-align:left;font-weight:600;border-bottom:2px solid var(--border);white-space:nowrap}
+.type-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.type-table td.num{text-align:right;white-space:nowrap}
+.sq-card{background:#FAFAFA;border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0}
+.card-meta{font-size:.8rem;color:var(--grey);margin-bottom:4px}
+.card-body{font-size:.88rem;line-height:1.5}
+.insight{background:#EEF2FF;border-left:4px solid var(--primary);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:.9rem}
+ul.bl{padding-left:22px}ul.bl li{margin-bottom:6px}
+.appendix-note{background:#FFF7ED;border-left:4px solid #F59E0B;border-radius:0 8px 8px 0;padding:12px 18px;margin-bottom:16px;font-size:.88rem}
+@media(max-width:768px){.two-col{grid-template-columns:1fr}.toc ol{column-count:1}.header{padding:32px 20px}.section{padding:20px 16px}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎙️ DOAC Circle — Community Analysis</h1>
+  <div class="sub">Full post &amp; engagement deep-dive · launch to present</div>
+  <div class="meta">Data range: May 27, 2025 – June 12, 2026 &nbsp;|&nbsp; Report generated: June 12, 2026 at 15:32 UTC</div>
+</div>
+
+<div class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#summary">Summary Statistics</a></li>
+    <li><a href="#timeline">Post Frequency Timeline</a></li>
+    <li><a href="#engagement">Engagements Over Time</a></li>
+    <li><a href="#post-types">Post Categories — Frequency &amp; Engagement</a></li>
+    <li><a href="#top10">Top 10 Most Engaged Posts</a></li>
+    <li><a href="#bottom10">Bottom 10 Least Engaged Posts</a></li>
+    <li><a href="#pos-comments">Top 10 Most Positive Comments</a></li>
+    <li><a href="#neg-comments">Top 10 Most Negative Comments</a></li>
+    <li><a href="#sentiment">Sentiment Deep Dive</a></li>
+    <li><a href="#materials">Episode Materials (Briefs, Summaries, Transcripts)</a></li>
+    <li><a href="#appendix">Appendix — Every Post</a></li>
+  </ol>
+</div>
+
+<div class="container">
+
+<!-- ── 1. SUMMARY ─────────────────────────────────────────────────────────── -->
+<div class="section" id="summary">
+  <h2>📊 Summary Statistics</h2>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">📝</div><div class="stat-value">84</div><div class="stat-label">Total Posts</div></div>
+    <div class="stat-card"><div class="stat-icon">💬</div><div class="stat-value">437</div><div class="stat-label">Total Comments</div></div>
+    <div class="stat-card"><div class="stat-icon">👍</div><div class="stat-value">913</div><div class="stat-label">Total Reactions on Posts</div></div>
+    <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-value">10.9</div><div class="stat-label">Avg Reactions / Post</div></div>
+    <div class="stat-card"><div class="stat-icon">🗣️</div><div class="stat-value">4.5</div><div class="stat-label">Avg Comments / Post</div></div>
+    <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-value">15.4</div><div class="stat-label">Avg Engagement Score</div></div>
+    <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-value">51</div><div class="stat-label">Unique Post Authors</div></div>
+    <div class="stat-card"><div class="stat-icon">✍️</div><div class="stat-value">288</div><div class="stat-label">Unique Commenters</div></div>
+  </div>
+  <div class="insight">
+    <strong>Community launched:</strong> May 27, 2025 &nbsp;·&nbsp;
+    <strong>Latest post:</strong> June 12, 2026 &nbsp;·&nbsp;
+    <strong>Peak week:</strong> 08 Jun 2026 (10 posts) &nbsp;·&nbsp;
+    <strong>Median engagement per post:</strong> 4
+  </div>
+</div>
+
+<!-- ── 2. TIMELINE ─────────────────────────────────────────────────────────── -->
+<div class="section" id="timeline">
+  <h2>📅 1. Timeline of Post Frequency — Launch to Now</h2>
+  <p style="color:#6B7280;font-size:.9rem;margin-bottom:16px">Each bar = one week. Gaps mean no posts that week.</p>
+  <div class="chart-card"><div style="height:370px; width:100%;">                            <div id="chart-weekly" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("chart-weekly")) {                    Plotly.newPlot(                        "chart-weekly",                        [{"marker":{"color":"#4F46E5"},"name":"Posts","x":["2025-05-26T00:00:00.000000000","2025-06-09T00:00:00.000000000","2025-06-30T00:00:00.000000000","2025-07-14T00:00:00.000000000","2025-10-20T00:00:00.000000000","2025-11-24T00:00:00.000000000","2025-12-08T00:00:00.000000000","2025-12-15T00:00:00.000000000","2025-12-22T00:00:00.000000000","2026-01-05T00:00:00.000000000","2026-01-12T00:00:00.000000000","2026-01-19T00:00:00.000000000","2026-02-02T00:00:00.000000000","2026-02-09T00:00:00.000000000","2026-02-16T00:00:00.000000000","2026-03-02T00:00:00.000000000","2026-03-09T00:00:00.000000000","2026-03-30T00:00:00.000000000","2026-04-06T00:00:00.000000000","2026-04-13T00:00:00.000000000","2026-04-20T00:00:00.000000000","2026-04-27T00:00:00.000000000","2026-05-04T00:00:00.000000000","2026-05-11T00:00:00.000000000","2026-05-18T00:00:00.000000000","2026-05-25T00:00:00.000000000","2026-06-01T00:00:00.000000000","2026-06-08T00:00:00.000000000"],"y":{"dtype":"i1","bdata":"AQEBAQEBBAMBAgIGAgEBAQEBAwIEAggGCAcDCg=="},"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"tickformat":"%d %b %Y","tickangle":-35},"margin":{"l":40,"r":20,"t":50,"b":60},"title":{"text":"Weekly Post Volume \u2014 Launch to Now"},"yaxis":{"title":{"text":"Posts"}},"height":370},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+  <h3>Phase breakdown</h3>
+  <ul class="bl">
+    <li><strong>May–Jul 2025 (Launch):</strong> 4 posts only, all from Steven — exclusively unreleased episodes and health debate drops. Massive engagement per post despite tiny volume.</li>
+    <li><strong>Aug–Oct 2025 (Dormant):</strong> ~3-month gap with almost no activity. Likely a soft-launch period before wider promotion.</li>
+    <li><strong>Nov–Dec 2025 (Relaunch):</strong> Team DOAC and early community members begin posting. First week with 4+ posts recorded in Dec 2025.</li>
+    <li><strong>Jan 2026 (Surge):</strong> Busiest period — 6 posts in a single week (Jan 19–25). Challenges, introductions, and Steven check-ins drive volume.</li>
+    <li><strong>Feb–May 2026 (Steady growth):</strong> Consistent 1–4 posts/week. Member introductions and episode discussions dominate. Community-generated content exceeds Team DOAC output.</li>
+    <li><strong>Jun 2026 (Current):</strong> Active and accelerating — 9 posts already in June, on track for the second-busiest month.</li>
+  </ul>
+</div>
+
+<!-- ── 3. ENGAGEMENT OVER TIME ─────────────────────────────────────────────── -->
+<div class="section" id="engagement">
+  <h2>📈 2. Engagements Over Time</h2>
+  <div class="chart-card"><div style="height:370px; width:100%;">                            <div id="chart-eng" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("chart-eng")) {                    Plotly.newPlot(                        "chart-eng",                        [{"line":{"color":"#4F46E5","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Reactions","x":["2025-05-26T00:00:00.000000000","2025-06-09T00:00:00.000000000","2025-06-30T00:00:00.000000000","2025-07-14T00:00:00.000000000","2025-10-20T00:00:00.000000000","2025-11-24T00:00:00.000000000","2025-12-08T00:00:00.000000000","2025-12-15T00:00:00.000000000","2025-12-22T00:00:00.000000000","2026-01-05T00:00:00.000000000","2026-01-12T00:00:00.000000000","2026-01-19T00:00:00.000000000","2026-02-02T00:00:00.000000000","2026-02-09T00:00:00.000000000","2026-02-16T00:00:00.000000000","2026-03-02T00:00:00.000000000","2026-03-09T00:00:00.000000000","2026-03-30T00:00:00.000000000","2026-04-06T00:00:00.000000000","2026-04-13T00:00:00.000000000","2026-04-20T00:00:00.000000000","2026-04-27T00:00:00.000000000","2026-05-04T00:00:00.000000000","2026-05-11T00:00:00.000000000","2026-05-18T00:00:00.000000000","2026-05-25T00:00:00.000000000","2026-06-01T00:00:00.000000000","2026-06-08T00:00:00.000000000"],"y":{"dtype":"i2","bdata":"7wCcADIASgBJAAIAEAAMABYADQAUABEABAACAEIAAAALAAIABQAOABUACgATAA4AGgAJAAMADQA="},"type":"scatter"},{"line":{"color":"#EC4899","dash":"dot","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Comments","x":["2025-05-26T00:00:00.000000000","2025-06-09T00:00:00.000000000","2025-06-30T00:00:00.000000000","2025-07-14T00:00:00.000000000","2025-10-20T00:00:00.000000000","2025-11-24T00:00:00.000000000","2025-12-08T00:00:00.000000000","2025-12-15T00:00:00.000000000","2025-12-22T00:00:00.000000000","2026-01-05T00:00:00.000000000","2026-01-12T00:00:00.000000000","2026-01-19T00:00:00.000000000","2026-02-02T00:00:00.000000000","2026-02-09T00:00:00.000000000","2026-02-16T00:00:00.000000000","2026-03-02T00:00:00.000000000","2026-03-09T00:00:00.000000000","2026-03-30T00:00:00.000000000","2026-04-06T00:00:00.000000000","2026-04-13T00:00:00.000000000","2026-04-20T00:00:00.000000000","2026-04-27T00:00:00.000000000","2026-05-04T00:00:00.000000000","2026-05-11T00:00:00.000000000","2026-05-18T00:00:00.000000000","2026-05-25T00:00:00.000000000","2026-06-01T00:00:00.000000000","2026-06-08T00:00:00.000000000"],"y":{"dtype":"i1","bdata":"ZDMXERUABAALDwYIAwAZAAgDBQMJAggGEwgQBw=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"tickformat":"%d %b %Y","tickangle":-35},"margin":{"l":40,"r":20,"t":50,"b":60},"legend":{"orientation":"h","y":1.12,"xanchor":"right","x":1},"title":{"text":"Weekly Reactions & Comments Over Time"},"height":370},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+  <div class="insight">
+    <strong>Outlier effect:</strong> Two posts alone — Steven's Dr Hallowell exclusive (339 pts) and Mo Gawdat AI drop (207 pts) — account for
+    <strong>42%</strong> of all-time post engagement.
+    Strip those two out and average engagement per post falls to
+    <strong>9.1</strong> points.
+  </div>
+  <h3>Engagement bands</h3>
+  <ul class="bl">
+    <li><strong>0 engagement:</strong> 10 posts (12%)</li>
+    <li><strong>1–5 (low):</strong> 43 posts (51%)</li>
+    <li><strong>6–20 (moderate):</strong> 23 posts (27%)</li>
+    <li><strong>21–100 (high):</strong> 6 posts (7%)</li>
+    <li><strong>100+ (viral):</strong> 2 posts (2%)</li>
+  </ul>
+</div>
+
+<!-- ── 4. POST CATEGORIES ──────────────────────────────────────────────────── -->
+<div class="section" id="post-types">
+  <h2>🗂️ 3. Post Categories — Frequency, Engagement &amp; Sentiment</h2>
+  <p style="color:#6B7280;font-size:.9rem;margin-bottom:16px">
+    Each post has been classified into a category based on its content and author. Below shows how each type performs on engagement and sentiment.
+  </p>
+  <div class="two-col">
+    <div class="chart-card"><div style="height:400px; width:100%;">                            <div id="chart-types" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("chart-types")) {                    Plotly.newPlot(                        "chart-types",                        [{"hovertemplate":"Posts=%{marker.color}\u003cbr\u003eCategory=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":{"dtype":"i1","bdata":"AQIEBwgICg0OEQ=="},"coloraxis":"coloraxis","pattern":{"shape":""}},"name":"","orientation":"h","showlegend":false,"textposition":"auto","x":{"dtype":"i1","bdata":"AQIEBwgICg0OEQ=="},"xaxis":"x","y":["Platform \u002f Community Update","General Discussion","Community Challenge \u002f Competition","Exclusive \u002f Early Access","Gratitude \u002f Appreciation","Guest Suggestion","Member Introduction","Episode Highlight \u002f Summary","Question \u002f Help Request","Commentary \u002f Opinion"],"yaxis":"y","type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Posts"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Category"}},"coloraxis":{"colorbar":{"title":{"text":"Posts"}},"colorscale":[[0,"#A5B4FC"],[1,"#4F46E5"]],"autocolorscale":false,"showscale":false},"legend":{"tracegroupgap":0},"title":{"text":"Post Count by Category"},"barmode":"relative","height":400,"margin":{"l":10,"r":20,"t":50,"b":40}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="chart-card"><div style="height:380px; width:100%;">                            <div id="chart-type-eng" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("chart-type-eng")) {                    Plotly.newPlot(                        "chart-type-eng",                        [{"hovertemplate":"Category=%{x}\u003cbr\u003eAvg Engagement=%{marker.color}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":{"dtype":"f8","bdata":"AAAAAADAXkAAAAAAAIArQMVO7MRO7BxAtbS0tLS0HEAAAAAAAAAcQJqZmZmZmRdAAAAAAAAAEkAAAAAAAAAPQAAAAAAAAARAAAAAAAAAAkA="},"coloraxis":"coloraxis","pattern":{"shape":""}},"name":"","orientation":"v","showlegend":false,"textposition":"auto","x":["Exclusive \u002f Early Access","Community Challenge \u002f Competition","Episode Highlight \u002f Summary","Commentary \u002f Opinion","Platform \u002f Community Update","Member Introduction","General Discussion","Guest Suggestion","Question \u002f Help Request","Gratitude \u002f Appreciation"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAAADAXkAAAAAAAIArQMVO7MRO7BxAtbS0tLS0HEAAAAAAAAAcQJqZmZmZmRdAAAAAAAAAEkAAAAAAAAAPQAAAAAAAAARAAAAAAAAAAkA="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Category"},"tickangle":-35},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Avg Engagement"}},"coloraxis":{"colorbar":{"title":{"text":"Avg Engagement"}},"colorscale":[[0,"#A5B4FC"],[1,"#7C3AED"]],"autocolorscale":false,"showscale":false},"legend":{"tracegroupgap":0},"title":{"text":"Average Engagement Score by Category"},"barmode":"relative","height":380,"margin":{"l":40,"r":20,"t":50,"b":100}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+  </div>
+
+  <h3>Category breakdown table</h3>
+  <div class="table-wrapper">
+  <table class="type-table">
+    <thead><tr>
+      <th>Category</th><th class="num">Posts</th>
+      <th class="num">Avg<br>Engagement</th>
+      <th class="num">Avg<br>Likes</th>
+      <th class="num">Avg<br>Comments</th>
+      <th class="num">% Positive</th>
+      <th class="num">% Neutral</th>
+      <th class="num">% Negative</th>
+      <th class="num">Avg Sentiment<br>Score</th>
+    </tr></thead>
+    <tbody><tr>
+      <td><strong>Commentary / Opinion</strong></td>
+      <td class="num">17</td>
+      <td class="num">7.2</td>
+      <td class="num">5.6</td>
+      <td class="num">1.5</td>
+      <td class="num" style="color:#22C55E;font-weight:600">65%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">12%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">24%</td>
+      <td class="num">0.408</td>
+    </tr><tr>
+      <td><strong>Question / Help Request</strong></td>
+      <td class="num">14</td>
+      <td class="num">2.5</td>
+      <td class="num">0.7</td>
+      <td class="num">1.8</td>
+      <td class="num" style="color:#22C55E;font-weight:600">71%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">21%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">7%</td>
+      <td class="num">0.441</td>
+    </tr><tr>
+      <td><strong>Episode Highlight / Summary</strong></td>
+      <td class="num">13</td>
+      <td class="num">7.2</td>
+      <td class="num">5.6</td>
+      <td class="num">1.6</td>
+      <td class="num" style="color:#22C55E;font-weight:600">85%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">0%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">15%</td>
+      <td class="num">0.597</td>
+    </tr><tr>
+      <td><strong>Member Introduction</strong></td>
+      <td class="num">10</td>
+      <td class="num">5.9</td>
+      <td class="num">4.5</td>
+      <td class="num">1.4</td>
+      <td class="num" style="color:#22C55E;font-weight:600">100%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">0%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">0%</td>
+      <td class="num">0.853</td>
+    </tr><tr>
+      <td><strong>Gratitude / Appreciation</strong></td>
+      <td class="num">8</td>
+      <td class="num">2.2</td>
+      <td class="num">1.5</td>
+      <td class="num">0.8</td>
+      <td class="num" style="color:#22C55E;font-weight:600">100%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">0%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">0%</td>
+      <td class="num">0.836</td>
+    </tr><tr>
+      <td><strong>Guest Suggestion</strong></td>
+      <td class="num">8</td>
+      <td class="num">3.9</td>
+      <td class="num">2.0</td>
+      <td class="num">1.9</td>
+      <td class="num" style="color:#22C55E;font-weight:600">75%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">12%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">12%</td>
+      <td class="num">0.486</td>
+    </tr><tr>
+      <td><strong>Exclusive / Early Access</strong></td>
+      <td class="num">7</td>
+      <td class="num">123.0</td>
+      <td class="num">89.1</td>
+      <td class="num">33.9</td>
+      <td class="num" style="color:#22C55E;font-weight:600">71%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">29%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">0%</td>
+      <td class="num">0.474</td>
+    </tr><tr>
+      <td><strong>Community Challenge / Competition</strong></td>
+      <td class="num">4</td>
+      <td class="num">13.8</td>
+      <td class="num">6.8</td>
+      <td class="num">7.0</td>
+      <td class="num" style="color:#22C55E;font-weight:600">100%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">0%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">0%</td>
+      <td class="num">0.776</td>
+    </tr><tr>
+      <td><strong>General Discussion</strong></td>
+      <td class="num">2</td>
+      <td class="num">4.5</td>
+      <td class="num">3.0</td>
+      <td class="num">1.5</td>
+      <td class="num" style="color:#22C55E;font-weight:600">50%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">0%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">50%</td>
+      <td class="num">0.045</td>
+    </tr><tr>
+      <td><strong>Platform / Community Update</strong></td>
+      <td class="num">1</td>
+      <td class="num">7.0</td>
+      <td class="num">4.0</td>
+      <td class="num">3.0</td>
+      <td class="num" style="color:#22C55E;font-weight:600">100%</td>
+      <td class="num" style="color:#94A3B8;font-weight:600">0%</td>
+      <td class="num" style="color:#EF4444;font-weight:600">0%</td>
+      <td class="num">0.967</td>
+    </tr></tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:24px">What each category means</h3>
+  <ul class="bl">
+    <li><strong>Exclusive / Early Access</strong> — Steven's personal posts sharing content before it goes public: unreleased episodes, book previews, early podcast drops. <em>By far the highest engagement.</em> These are the core reason members subscribe.</li>
+    <li><strong>Episode Highlight / Summary</strong> — Team DOAC promotional posts about recent episodes, and member "1-1-1 learnings" posts (Yurii Lazaruk's structured episode recaps). Moderate engagement — useful for discoverability but rarely spark deep conversation.</li>
+    <li><strong>Community Challenge / Competition</strong> — Interactive posts: Quitter's Day 1% challenge, the 1% game, book giveaway. Good engagement because they invite direct participation.</li>
+    <li><strong>Member Introduction</strong> — New members saying hello. High in volume, low in engagement — people post but rarely get more than 1–2 likes. Represents healthy growth but the community hasn't built strong welcome habits yet.</li>
+    <li><strong>Guest Suggestion</strong> — Members pitching podcast guest ideas. Low engagement unless the suggestion is high-profile or timely (e.g. RFK Jr. scored 10 pts).</li>
+    <li><strong>Question / Help Request</strong> — Members asking the community for resources, transcripts, advice, or account help. Sporadic engagement depending on whether Team DOAC or other members respond.</li>
+    <li><strong>Commentary / Opinion</strong> — Members sharing their takes on episodes, AI, society, or Steven's approach. Mostly low engagement but occasionally sparks discussion.</li>
+    <li><strong>Gratitude / Appreciation</strong> — Thank-you posts. Warm in tone but generate little back-and-forth.</li>
+    <li><strong>Platform / Community Update</strong> — Team DOAC announcements about Circle features and improvements.</li>
+    <li><strong>General Discussion</strong> — Posts that don't fit a clear category — miscellaneous observations and commentary.</li>
+  </ul>
+</div>
+
+<!-- ── 5. TOP 10 ────────────────────────────────────────────────────────────── -->
+<div class="section" id="top10">
+  <h2>🏆 4. Top 10 Most Engaged Posts</h2>
+  <p style="color:#6B7280;font-size:.9rem;margin-bottom:16px">Ranked by combined likes + comments. Click Post ID to open original.</p>
+  
+<div class="table-wrapper"><table class="data-table">
+<thead><tr>
+  <th>ID</th><th>Author</th><th>Content</th><th>Date</th>
+  <th>Likes</th><th>Cmts</th><th>Score</th><th>Type</th><th>Sentiment</th>
+</tr></thead><tbody><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/233019" target="_blank" class="postlink">233019</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">It's here. Our first ever unreleased episode of The Diary Of A CEO exclusively for you, The DOAC Circle. Dr Edward Hallowell is an American psychiatrist, speaker, New York Times be…</td>
+      <td class="num nowrap">27 May 2025</td>
+      <td class="num">239</td>
+      <td class="num">100</td>
+      <td class="num"><strong>339</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/257834" target="_blank" class="postlink">257834</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">Whenever Mo Gawdat is on DOAC, I leave thinking differently. When we sat down to talk about AI, the response was huge. And during that conversation we also ended up speaking about …</td>
+      <td class="num nowrap">09 Jun 2025</td>
+      <td class="num">156</td>
+      <td class="num">51</td>
+      <td class="num"><strong>207</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/422269" target="_blank" class="postlink">422269</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">wanna share this with you first - part 2 of the female health debate. Not coming out anywhere else until Monday so let me know what you think 👊🏾</td>
+      <td class="num nowrap">26 Oct 2025</td>
+      <td class="num">73</td>
+      <td class="num">21</td>
+      <td class="num"><strong>94</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/536308" target="_blank" class="postlink">536308</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">wanna read my new book before anyone else?? here ya go. I wanna know what you think... https://link.thediaryofaceo.com/CmCLPDo</td>
+      <td class="num nowrap">20 Feb 2026</td>
+      <td class="num">66</td>
+      <td class="num">25</td>
+      <td class="num"><strong>91</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/311857" target="_blank" class="postlink">311857</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">I’ve seen a lot of the comments on the health debate and it really reminded me why we have the conversations we have - everyone stayed so open. @Sam my team have just added it to S…</td>
+      <td class="num nowrap">17 Jul 2025</td>
+      <td class="num">74</td>
+      <td class="num">17</td>
+      <td class="num"><strong>91</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/295882" target="_blank" class="postlink">295882</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">I shared my uncut conversation with Dr Anna Machin on here last week and some of you asked if you it could go on Spotify so it's now there too (and here to watch). You’ll just need…</td>
+      <td class="num nowrap">03 Jul 2025</td>
+      <td class="num">50</td>
+      <td class="num">23</td>
+      <td class="num"><strong>73</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/475976" target="_blank" class="postlink">475976</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">i've got something for ya that we're not releasing until Friday. everything starts with having a healthy brain so the Christmas episode this year is all about that. i've been throu…</td>
+      <td class="num nowrap">24 Dec 2025</td>
+      <td class="num">22</td>
+      <td class="num">11</td>
+      <td class="num"><strong>33</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/493914" target="_blank" class="postlink">493914</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">@Grant Parker just read your message on behind the diary and wanted to let ya know first - it's back tomorrow night. let me know what you think 👊🏾</td>
+      <td class="num nowrap">17 Jan 2026</td>
+      <td class="num">18</td>
+      <td class="num">6</td>
+      <td class="num"><strong>24</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/486762" target="_blank" class="postlink">486762</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Quitter’s Day is a real thing. The second Friday of January is when most people drop the goals they set with so much energy two weeks ago. This year, that’s today . So we’re doing …</td>
+      <td class="num nowrap">10 Jan 2026</td>
+      <td class="num">11</td>
+      <td class="num">9</td>
+      <td class="num"><strong>20</strong></td>
+      <td><span class="badge">Community Challenge / Competition</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/566207" target="_blank" class="postlink">566207</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">We always talk about the 1%s - how we may small improvements and yesterday, Dom our Assistant Trailer Editor shared this in our 'one-percent' Slack channel. The brief: make it look…</td>
+      <td class="num nowrap">15 Mar 2026</td>
+      <td class="num">11</td>
+      <td class="num">8</td>
+      <td class="num"><strong>19</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr></tbody></table></div>
+  <div class="insight" style="margin-top:16px">
+    <strong>Pattern:</strong> Every top-10 post is from Steven personally or Team DOAC. The highest-performing content is exclusive drops (unreleased episodes, book previews) and direct personal notes from Steven. No member-generated post has entered the top 10.
+  </div>
+</div>
+
+<!-- ── 6. BOTTOM 10 ────────────────────────────────────────────────────────── -->
+<div class="section" id="bottom10">
+  <h2>📉 5. Bottom 10 Least Engaged Posts (Steven &amp; Team DOAC)</h2>
+  <p style="color:#6B7280;font-size:.9rem;margin-bottom:16px">Posts from Steven or Team DOAC with the lowest engagement — useful for spotting content that didn't land.</p>
+  
+<div class="table-wrapper"><table class="data-table">
+<thead><tr>
+  <th>ID</th><th>Author</th><th>Content</th><th>Date</th>
+  <th>Likes</th><th>Cmts</th><th>Score</th><th>Type</th><th>Sentiment</th>
+</tr></thead><tbody><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/642634" target="_blank" class="postlink">642634</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Today marked a milestone at The Diary of a CEO... We featured the first full skeleton on set! 🤯 Fun fact: the number of full skeletons in London is at an all time low because Pirat…</td>
+      <td class="num nowrap">11 Jun 2026</td>
+      <td class="num">2</td>
+      <td class="num">0</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/631186" target="_blank" class="postlink">631186</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">This is a whole new side of Bruno Fernandes that you've never seen before... In this recent episode, his vulnerability sheds light on the mindset that shaped one of the most resili…</td>
+      <td class="num nowrap">28 May 2026</td>
+      <td class="num">3</td>
+      <td class="num">0</td>
+      <td class="num"><strong>3</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/594436" target="_blank" class="postlink">594436</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Is anyone in Circle a founder based in Frankfurt?? 👀</td>
+      <td class="num nowrap">09 Apr 2026</td>
+      <td class="num">2</td>
+      <td class="num">3</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/641730" target="_blank" class="postlink">641730</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Did you know that many of the world's leading thinkers are quietly returning to faith? We were joined by John Lennox last week for a fascinating conversation, not just about religi…</td>
+      <td class="num nowrap">10 Jun 2026</td>
+      <td class="num">5</td>
+      <td class="num">1</td>
+      <td class="num"><strong>6</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/620713" target="_blank" class="postlink">620713</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">We have had such great guests join us on the show recently for some incredible, thought provoking conversations, including: Anne Applebaum, whose episode will definitely make you t…</td>
+      <td class="num nowrap">13 May 2026</td>
+      <td class="num">5</td>
+      <td class="num">1</td>
+      <td class="num"><strong>6</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/627459" target="_blank" class="postlink">627459</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Our recent episode doesn’t just cover physics, it leaves you questioning humanity, time and consciousness itself. Dr Michio Kaku is a theoretical physicist, futurist and one of the…</td>
+      <td class="num nowrap">22 May 2026</td>
+      <td class="num">4</td>
+      <td class="num">3</td>
+      <td class="num"><strong>7</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/607088" target="_blank" class="postlink">607088</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">We've been working with the team at Stan on a few updates to Circle to make this a better place to connect and go deeper: Social links on profiles: We’ve heard that everyone is loo…</td>
+      <td class="num nowrap">26 Apr 2026</td>
+      <td class="num">4</td>
+      <td class="num">3</td>
+      <td class="num"><strong>7</strong></td>
+      <td><span class="badge">Platform / Community Update</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/638037" target="_blank" class="postlink">638037</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Let’s play a game called the 1% 👀 If you’ve been a fan of DOAC for a while, you’ll know that using the 1% principle is how we evolve as a team; constantly looking for the 1% improv…</td>
+      <td class="num nowrap">07 Jun 2026</td>
+      <td class="num">1</td>
+      <td class="num">8</td>
+      <td class="num"><strong>9</strong></td>
+      <td><span class="badge">Community Challenge / Competition</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/638036" target="_blank" class="postlink">638036</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Who would you LOVE to see on The Diary OF A CEO? 👀 You guys are brilliant at giving us podcast guest suggestions, so we’d love to hear more! Let us know below who you want to hear …</td>
+      <td class="num nowrap">06 Jun 2026</td>
+      <td class="num">1</td>
+      <td class="num">8</td>
+      <td class="num"><strong>9</strong></td>
+      <td><span class="badge">Community Challenge / Competition</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/625868" target="_blank" class="postlink">625868</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Spoiler Alert: In our latest episode, Dr David Unwin revealed the hidden teaspoon of sugar in your everyday food 🤯 As well as working as a GP, helping patients improve conditions l…</td>
+      <td class="num nowrap">20 May 2026</td>
+      <td class="num">8</td>
+      <td class="num">3</td>
+      <td class="num"><strong>11</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr></tbody></table></div>
+  <div class="insight" style="margin-top:16px">
+    <strong>Pattern:</strong> Zero-engagement posts are almost entirely from community members. Topics include niche geopolitical commentary, off-topic links, subscription cancellations, and very specific guest suggestions with no hook. These likely need a direct question or tag to generate replies.
+  </div>
+</div>
+
+<!-- ── 7. TOP POSITIVE COMMENTS ───────────────────────────────────────────── -->
+<div class="section" id="pos-comments">
+  <h2>💚 6. Top 10 Most Positive Comments</h2>
+  <p style="color:#6B7280;font-size:.9rem;margin-bottom:16px">
+    Scored by VADER compound sentiment (0 to +1). These are the most enthusiastic, warm, and heartfelt responses from community members.
+  </p>
+  <div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>Danielle</strong> · 28 May 2025 · score: 0.994</div>
+      <div class="card-body">Hey DOAC crew and everyone here 🤗 I'm Danielle, soaking up the sun here in Florida! ☀️ My husband and I are currently in the thick of an incredibly exciting project: we're co-founding and opening an orthodontic office! It's a huge step, and we're thrilled about becoming stakeholders and leaders in our community. I'm passionate about co-creating spa…</div>
+    </div><div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>Team DOAC</strong> · 03 Jul 2025 · score: 0.994</div>
+      <div class="card-body">Sharing the timestamps for you all here ⏱️ 00:00 Intro 00:10 Why Love Is the Core of Being Human 06:00 The Forgotten Role of Fathers 12:00 The Rise of Female Independence and Changing Love 18:00 What You Look for in a Partner (Unconsciously) 24:00 How Hormones Shape Romantic Attraction 30:00 Are We Pretending to Be Monogamous? 36:00 Why Modern Marr…</div>
+    </div><div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>CC</strong> · 22 Jun 2025 · score: 0.992</div>
+      <div class="card-body">Wow this is so powerful. I loved hearing his insights on happiness, especially the part about changing our own worlds to make them happier and that hopefully that will touch our adjacent worlds as well. At once it takes the pressure off of trying to "save the world", but it also increases responsibility for improving our own worlds to the greatest …</div>
+    </div><div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>Arwen</strong> · 30 May 2025 · score: 0.988</div>
+      <div class="card-body">Thank you for this wonderful episode. I love Dr Hallowell and his explanation of what ADHD truly is. As a teacher, I am involved in a great deal of SEN work. I have never seen ADHD as a disease, but rather as an asset. I had always struggled to find a better term to describe it, but Dr Hallowell articulated it perfectly in his book, and I have used…</div>
+    </div><div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>Rachel Manoiret</strong> · 21 Feb 2026 · score: 0.988</div>
+      <div class="card-body">Congratulations Steven, on your new book and your engagement in Morocco. We met in 2022 and 2024 at meet and greet, where you kindly said you would write an endorsement on my book, iHope . I sent the manuscript to you via email in October, 2025 and just wanted to gently follow up? Your few words of support would truly mean a great deal, both to me …</div>
+    </div><div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>Angie Nicewander</strong> · 15 May 2026 · score: 0.988</div>
+      <div class="card-body">I completely agree with you, Peter. I love it as well. There are a few glitches here and there where it gets kind of stuck and then it can't download but overall it's the best thing ever. I've also noticed that it helps me speak better, louder, and more clearly because then I'll re-read what I just spoke when I'm used to just trying to type it all …</div>
+    </div><div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>Sophie</strong> · 29 May 2025 · score: 0.987</div>
+      <div class="card-body">Hey Danielle, I’m taking a family trip to Florida soon glad to hear the weather is good! Great to hear about your new adventure, I noticed our interests align. I’m an interior designer from the UK and I’d love to share some visual concepts tailored for your orthodontic practice. It could be a great way to start visualising the environment you're bu…</div>
+    </div><div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>Philipp Festbaum</strong> · 02 Jun 2025 · score: 0.987</div>
+      <div class="card-body">Hey Circle! Oh man, just listening on this episode on Spotify and had to pause, because i was getting very emotional... I got my ADHD Diagnosis in 2021 and it opened a door for explaining a lot of my behaviours, capabilities and limits. But since then i thought its a disorder and i will never be able to be a successful entrepreneur. But this is def…</div>
+    </div><div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>Edward van der Kolk (Owner: OGSM Software)</strong> · 10 Jun 2025 · score: 0.984</div>
+      <div class="card-body">I would appreciate any feedback on this pitch please. Growing an organisation is different from running the organisation. There&nbsp;is often a mystery around entrepreneurship&nbsp;but what we have come to understand is that&nbsp;asking&nbsp; the right questions,&nbsp; to the right people&nbsp; at the right time,&nbsp; then documenting the answers …</div>
+    </div><div class="sq-card" style="border-left:4px solid #22C55E">
+      <div class="card-meta"><strong>Julie Lawton</strong> · 28 May 2025 · score: 0.984</div>
+      <div class="card-body">Hi my name is Julie I am from Ireland and I’m really excited to be part of this community x I am an avid listener to the podcast and love sharing all the wisdom with my friends x the idea of being a part of a group of like minded people is terrific 🥰</div>
+    </div>
+  <div class="insight" style="margin-top:16px">
+    <strong>What drives the most positive comments?</strong> Members sharing genuine personal transformation stories — particularly around ADHD, entrepreneurship, and fatherhood. The Dr Hallowell unreleased episode generated the most emotionally resonant comments. Members feel safe sharing vulnerable, personal stories in this space.
+  </div>
+</div>
+
+<!-- ── 8. TOP NEGATIVE COMMENTS ───────────────────────────────────────────── -->
+<div class="section" id="neg-comments">
+  <h2>🔴 7. Top 10 Most Negative-Scoring Comments</h2>
+  <p style="color:#6B7280;font-size:.9rem;margin-bottom:16px">
+    Note: VADER scores language intensity, not hostility. Many "negative" comments are serious/critical rather than angry — members raising concerns, giving constructive feedback, or discussing heavy topics.
+  </p>
+  <div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Ray Camrass</strong> · 05 Mar 2026 · score: -0.953</div>
+      <div class="card-body">I just saw Steve’s Podcasr with 3 guest debating the Iran War including whether it was right or wrong to kill the head of a sovereign state. The discussion didn’t bring up the one real question - (a) whether Iran has the material for a small nuclear bomb and (b) if they had would they use it. If they have the material (90% enriched Uranium 358) and…</div>
+    </div><div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Lindsay Holt</strong> · 05 Apr 2026 · score: -0.888</div>
+      <div class="card-body">Ok - I just attempted to sign up to read Steven's new book apparently before it has been published so then obviously this is a sort of "test' audience kind of deal. Then before I'm even given an actual chapter to read, it's asking me to "calibrate" my laptop camera for a synch with your system, to watch where my eyes are directed while reading - SO…</div>
+    </div><div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Nancy Lees</strong> · 29 May 2025 · score: -0.857</div>
+      <div class="card-body">He mentions bipolar being like adhd.I have heard that ADHD can be misdiagnosed for bipolar disorder and am concerned for a close relative.,and would really appreciate if you can find a specialist talking about what to do if you think you have adhd but are treated for bipolar disorder and what effect this may be having .My relative has low self este…</div>
+    </div><div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Janice Herewini-Mulligan</strong> · 16 Mar 2026 · score: -0.850</div>
+      <div class="card-body">the lighting in the podcasts is inconsistent between episodesand cuts between cameras that make me say 'why!' - side obsession cause its irritates me lols ... upside Im watching the podcast :). - p.s video editor here, so totally get Wesleys obsession for a 3sec clip. Nailed it.</div>
+    </div><div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Grant Parker</strong> · 13 Jan 2026 · score: -0.828</div>
+      <div class="card-body">I've never head of 'Quitters day' wheres 'Blue Monday' is the name given to the third Monday in January , which is widely (but unofficially) labeled as "the most depressing day of the year" and statistically the one of the keys dates for male suicide. Friday 16th is my birthday, let's try and make it through 'Blue Monday' on January 19 alive. All y…</div>
+    </div><div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Rob from Canada</strong> · 15 Sep 2025 · score: -0.775</div>
+      <div class="card-body">your Podcast is great for the quality of guests and the information it yields. On this particular one, (A) I felt your voice was a bit lower than the guests, making it harder to get the volume just right (didn't want to play it too loud). (B) No fault of yours, but this discussion confused me so much. The take away is don't eat sugar and processed …</div>
+    </div><div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Lanna van der Velden</strong> · 29 May 2025 · score: -0.758</div>
+      <div class="card-body">SO many insights which led to some internal work. My curiosity led me to wonder if ADHD is our authentic self without the filter because, for those of us who were skeptical of traditional schooling due to boredom or frustration from the lack of autonomy, we choose our own paths. If our mind is like a wild horse without a trainer or a Ferrari withou…</div>
+    </div><div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Grace Ratliff</strong> · 24 May 2026 · score: -0.703</div>
+      <div class="card-body">I had a hard time listening to this episode, and am bummed out so i'll be reading the transcript instead. Dr. Unwin's mic was way too sensitive/hot - which picked up on his heavy breathing and mouth/saliva, and it just absolutely rubbed me the wrong way to where I could not comfortably listen to it.</div>
+    </div><div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Sante</strong> · 24 Apr 2026 · score: -0.692</div>
+      <div class="card-body">I'm sure there are many amazing people here to have profound discussions on a wide range of topics, but unfortunately, the platform doesn't support networking to make those connections, which could lead to discussions and, why not, business opportunities among us.</div>
+    </div><div class="sq-card" style="border-left:4px solid #EF4444">
+      <div class="card-meta"><strong>Christopher Southern</strong> · 17 Sep 2025 · score: -0.620</div>
+      <div class="card-body">Well, Mo Gawdat and then Ray Dalio both telling us that history is repeating itself once again. Really reconsidering my position in life and where I want myself and my children to be before it all turns to custard. Something even half as dire as WWIII is a very off-putting and scary outlook for life. If anything, we heard it first at the Inner Circ…</div>
+    </div>
+  <div class="insight" style="margin-top:16px">
+    <strong>What drives negative-scoring comments?</strong> Three themes dominate:
+    (1) <strong>Technical/production feedback</strong> — audio quality issues, mic problems, inconsistent lighting;
+    (2) <strong>Heavy topic discussions</strong> — war, nuclear risk, WWIII, suicide statistics (serious language scores as negative);
+    (3) <strong>Constructive criticism</strong> — concerns about the book-reading experience, platform limitations for networking.
+    Very little is genuinely hostile — the community tone is healthy.
+  </div>
+</div>
+
+<!-- ── 9. SENTIMENT ────────────────────────────────────────────────────────── -->
+<div class="section" id="sentiment">
+  <h2>😊 8. Sentiment Deep Dive</h2>
+  <div class="two-col">
+    <div class="chart-card"><div style="height:360px; width:100%;">                            <div id="chart-sent" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("chart-sent")) {                    Plotly.newPlot(                        "chart-sent",                        [{"customdata":[["Positive"],["Negative"],["Neutral"]],"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hole":0.45,"hovertemplate":"sentiment=%{customdata[0]}\u003cbr\u003ecount=%{value}\u003cextra\u003e\u003c\u002fextra\u003e","labels":["Positive","Negative","Neutral"],"legendgroup":"","marker":{"colors":["#22C55E","#EF4444","#94A3B8"]},"name":"","showlegend":true,"values":{"dtype":"i1","bdata":"QwkI"},"type":"pie","textinfo":"percent+label","textposition":"inside"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"legend":{"tracegroupgap":0},"title":{"text":"Post Sentiment Distribution"},"height":360,"margin":{"l":20,"r":20,"t":50,"b":20}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="chart-card"><div style="height:340px; width:100%;">                            <div id="chart-sent-trend" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("chart-sent-trend")) {                    Plotly.newPlot(                        "chart-sent-trend",                        [{"line":{"color":"#7C3AED","width":2.5},"marker":{"size":7},"mode":"lines+markers","x":["2025-05-01T00:00:00.000000000","2025-06-01T00:00:00.000000000","2025-07-01T00:00:00.000000000","2025-10-01T00:00:00.000000000","2025-11-01T00:00:00.000000000","2025-12-01T00:00:00.000000000","2026-01-01T00:00:00.000000000","2026-02-01T00:00:00.000000000","2026-03-01T00:00:00.000000000","2026-04-01T00:00:00.000000000","2026-05-01T00:00:00.000000000","2026-06-01T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAAACz6nO1FfvtPwHeAgmKH9k\u002fi2zn+6nx0j8lBoGVQ4vuPzbNO07REew\u002fJO6x9KEL4T8qOpLLf0jgP\u002fFjzF1LyOC\u002ft+0w+pOO5T88e0Ee1FjgP+rpAB9Iu+Q\u002f"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"#94A3B8","dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}],"annotations":[{"showarrow":false,"text":"Neutral (0)","x":1,"xanchor":"left","xref":"x domain","y":0,"yanchor":"middle","yref":"y"}],"xaxis":{"tickformat":"%b %Y","tickangle":-30},"margin":{"l":40,"r":60,"t":50,"b":50},"title":{"text":"Monthly Average Post Sentiment Score"},"yaxis":{"title":{"text":"VADER Score (\u22121 to +1)"}},"height":340},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+  </div>
+  <div class="table-wrapper" style="margin-top:16px">
+  <table class="type-table">
+    <thead><tr><th>Sentiment</th><th class="num">Posts</th><th class="num">% Posts</th><th class="num">Comments</th><th class="num">% Comments</th></tr></thead>
+    <tbody>      <tr>
+        <td><strong style="color:#22C55E">Positive</strong></td>
+        <td class="num">67</td><td class="num">79.8%</td>
+        <td class="num">354</td><td class="num">81.0%</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#94A3B8">Neutral</strong></td>
+        <td class="num">8</td><td class="num">9.5%</td>
+        <td class="num">44</td><td class="num">10.1%</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#EF4444">Negative</strong></td>
+        <td class="num">9</td><td class="num">10.7%</td>
+        <td class="num">39</td><td class="num">8.9%</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <ul class="bl" style="margin-top:16px">
+    <li>Average post sentiment score: <strong>0.565</strong> (scale: −1 very negative → +1 very positive)</li>
+    <li>Average comment sentiment score: <strong>0.524</strong> — comments are slightly more positive than posts</li>
+    <li>The community is overwhelmingly warm — nearly 80% of posts score positive</li>
+    <li>Sentiment has stayed consistently positive throughout the community's life — no month saw negative sentiment dominate</li>
+  </ul>
+</div>
+
+<!-- ── 10. APPENDIX ────────────────────────────────────────────────────────── -->
+
+<div class="section" id="materials">
+  <h2>📎 Episode Materials — Briefs, Summaries &amp; Transcripts</h2>
+  <p style="color:#6B7280;font-size:.9rem;margin-bottom:16px">
+    Team DOAC attaches <strong>Brief</strong>, <strong>Summary</strong>, and <strong>Transcript</strong> PDFs
+    to episode posts in the Episodes channel. These are member-exclusive resources.
+    27 PDFs and 12 exclusive videos found across 17 posts.
+  </p>
+
+  <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:24px">
+    <div class="stat-card" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">
+      <div class="stat-icon">📄</div>
+      <div class="stat-value">27</div>
+      <div class="stat-label">PDF Documents</div>
+    </div>
+    <div class="stat-card" style="background:linear-gradient(135deg,#EA580C,#DC2626)">
+      <div class="stat-icon">🎬</div>
+      <div class="stat-value">12</div>
+      <div class="stat-label">Exclusive Videos</div>
+    </div>
+    <div class="stat-card" style="background:linear-gradient(135deg,#16A34A,#0D9488)">
+      <div class="stat-icon">👤</div>
+      <div class="stat-value">9</div>
+      <div class="stat-label">Guests with Full Pack</div>
+    </div>
+  </div>
+
+  <h3>Guests with Episode Materials</h3>
+  <div class="table-wrapper">
+  <table class="data-table">
+    <thead><tr><th>Guest</th><th>Date</th><th>Materials</th><th>Download Links</th></tr></thead>
+    <tbody><tr>
+          <td><strong>Ian Bremmer</strong></td>
+          <td class="num nowrap">2026-04-26</td>
+          <td><span style="color:#EA580C;font-weight:600">Brief</span> + <span style="color:#16A34A;font-weight:600">Summary</span> + <span style="color:#4F46E5;font-weight:600">Transcript</span></td>
+          <td><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/2mvsbdq18i/summary%20ian%20bremmer.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Summary</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/rzjfyaghn1/brief%20ian%20bremmer.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Brief</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/ejlf8659c4/transcript%20ian%20bremmer.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Transcript</a></td>
+        </tr><tr>
+          <td><strong>Dr. Alex Tatem</strong></td>
+          <td class="num nowrap">2026-04-26</td>
+          <td><span style="color:#EA580C;font-weight:600">Brief</span> + <span style="color:#16A34A;font-weight:600">Summary</span> + <span style="color:#4F46E5;font-weight:600">Transcript</span></td>
+          <td><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/fd5ksr7c2o/brief%20dr%20alex%20tatem.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Brief</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/6uhgl7xz45/summary%20dr%20alex%20tatem.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Summary</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/qlcivdthbx/transcript%20dr%20alex%20tatem.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Transcript</a></td>
+        </tr><tr>
+          <td><strong>Professor Jiang</strong></td>
+          <td class="num nowrap">2026-05-13</td>
+          <td><span style="color:#EA580C;font-weight:600">Brief</span> + <span style="color:#16A34A;font-weight:600">Summary</span> + <span style="color:#4F46E5;font-weight:600">Transcript</span></td>
+          <td><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/puhtjm6f4l/doac%20summary%20professor%20jiang.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Summary</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/kbji8tyfpu/doac%20brief%20professor%20jiang.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Brief</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/tr4o8e3p5l/doac%20transcript%20professor%20jiang.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Transcript</a></td>
+        </tr><tr>
+          <td><strong>Scott Galloway</strong></td>
+          <td class="num nowrap">2026-05-13</td>
+          <td><span style="color:#EA580C;font-weight:600">Brief</span> + <span style="color:#16A34A;font-weight:600">Summary</span> + <span style="color:#4F46E5;font-weight:600">Transcript</span></td>
+          <td><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/8elkjnawc9/doac%20brief%20scott%20galloway.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Brief</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/2qfgzyinrj/doac%20transcript%20scott%20galloway.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Transcript</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/9aiz7tbv3q/doac%20summary%20scott%20galloway.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Summary</a></td>
+        </tr><tr>
+          <td><strong>Anne Applebaum</strong></td>
+          <td class="num nowrap">2026-05-13</td>
+          <td><span style="color:#EA580C;font-weight:600">Brief</span> + <span style="color:#16A34A;font-weight:600">Summary</span> + <span style="color:#4F46E5;font-weight:600">Transcript</span></td>
+          <td><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/t79bmds4xf/doac%20transcript%20anne%20applebaum.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Transcript</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/7pi4u5dlat/doac%20summary%20anne%20applebaum.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Summary</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/urxd436wy1/doac%20brief%20anne%20applebaum.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Brief</a></td>
+        </tr><tr>
+          <td><strong>Dr. David Unwin</strong></td>
+          <td class="num nowrap">2026-05-20</td>
+          <td><span style="color:#EA580C;font-weight:600">Brief</span> + <span style="color:#16A34A;font-weight:600">Summary</span> + <span style="color:#4F46E5;font-weight:600">Transcript</span></td>
+          <td><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/64uxij528a/doac%20transcript%20dr%20david%20unwin.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Transcript</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/mdplhn983r/doac%20brief%20dr%20david%20unwin.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Brief</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/qoshjerwpl/doac%20summary%20dr%20david%20unwin.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Summary</a></td>
+        </tr><tr>
+          <td><strong>Dr Michio Kaku</strong></td>
+          <td class="num nowrap">2026-05-22</td>
+          <td><span style="color:#EA580C;font-weight:600">Brief</span> + <span style="color:#16A34A;font-weight:600">Summary</span> + <span style="color:#4F46E5;font-weight:600">Transcript</span></td>
+          <td><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/4c8up57gj6/transcript%20dr%20michio%20kaku.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Transcript</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/5zrx7lksfg/doac%20brief%20dr%20michio%20kaku.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Brief</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/8i57ucfj6s/doac%20summary%20dr%20michio%20kaku%20.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Summary</a></td>
+        </tr><tr>
+          <td><strong>Bruno Fernandes</strong></td>
+          <td class="num nowrap">2026-05-28</td>
+          <td><span style="color:#EA580C;font-weight:600">Brief</span> + <span style="color:#16A34A;font-weight:600">Summary</span> + <span style="color:#4F46E5;font-weight:600">Transcript</span></td>
+          <td><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/2qwx4u1j8c/doac%20summary%20bruno%20fernandes.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Summary</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/4ytjmplrzw/doac%20brief%20bruno%20fernandes.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Brief</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/eyw6x4ouit/doac%20transcript%20bruno%20fernandes.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Transcript</a></td>
+        </tr><tr>
+          <td><strong>John Lennox</strong></td>
+          <td class="num nowrap">2026-06-10</td>
+          <td><span style="color:#EA580C;font-weight:600">Brief</span> + <span style="color:#16A34A;font-weight:600">Summary</span> + <span style="color:#4F46E5;font-weight:600">Transcript</span></td>
+          <td><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/mdhojytgrs/doac%20summary%20john%20lennox.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Summary</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/e8my3ln2oq/doac%20transcript%20john%20lennox.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Transcript</a> <a href="https://assets.stanwith.me/community/6817/channels/151750/messages/xtc48deqru/doac%20brief%20john%20lennox.pdf" target="_blank" style="margin-right:6px;font-size:.8rem">Brief</a></td>
+        </tr></tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:24px">All Posts with Attachments</h3>
+  <div class="table-wrapper">
+  <table class="data-table">
+    <thead><tr><th>Date</th><th>Author</th><th>Post</th><th>Attachments</th></tr></thead>
+    <tbody><tr>
+          <td class="num nowrap">2025-05-27</td>
+          <td class="author">Steven</td>
+          <td style="font-size:.8rem">It's here. Our first ever unreleased episode of The Diary Of A CEO exclusively for you, The DOAC Circle.     Dr Edward Hallowell is an American psychi…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/nrp94t5j1o/doaccircleedwardhallowell.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ DOACCircle_EdwardHallowell</a></td>
+        </tr><tr>
+          <td class="num nowrap">2025-06-09</td>
+          <td class="author">Steven</td>
+          <td style="font-size:.8rem">Whenever Mo Gawdat is on DOAC, I leave thinking differently. When we sat down to talk about AI, the response was huge. And during that conversation we…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/rvbcyqhg94/mo%20gawdatdoac%20circle.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ Mo Gawdat_DOAC Circle</a></td>
+        </tr><tr>
+          <td class="num nowrap">2025-07-03</td>
+          <td class="author">Steven</td>
+          <td style="font-size:.8rem">I shared my uncut conversation with Dr Anna Machin on here last week and some of you asked if you it could go on Spotify so it's now there too (and he…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/dj4237eg61/doacannamachin.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ DOAC_AnnaMachin</a></td>
+        </tr><tr>
+          <td class="num nowrap">2025-07-17</td>
+          <td class="author">Steven</td>
+          <td style="font-size:.8rem">I’ve seen a lot of the comments on the health debate and it really reminded me why we have the conversations we have - everyone stayed so open. @Sam m…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/10207/channels/205581/messages/i5trzy1xle/DOAC_HealthDebate.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ DOAC_HealthDebate</a></td>
+        </tr><tr>
+          <td class="num nowrap">2025-10-26</td>
+          <td class="author">Steven</td>
+          <td style="font-size:.8rem">wanna share this with you first - part 2 of the female health debate. Not coming out anywhere else until Monday so let me know what you think 👊🏾…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/fhu8avpo5c1/Female%20Health%20Part%202%20Audio.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ Female Health Part 2 Audio</a></td>
+        </tr><tr>
+          <td class="num nowrap">2025-12-24</td>
+          <td class="author">Steven</td>
+          <td style="font-size:.8rem">i've got something for ya that we're not releasing until Friday. everything starts with having a healthy brain so the Christmas episode this year is a…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/4ayh6cfm5l/doaccompilationcircle.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ DOAC_Compilation_Circle</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-02-13</td>
+          <td class="author">Kurt Smith</td>
+          <td style="font-size:.8rem">Hi Steven,    First, Thank You   I've been a kid in a candy store watching all the DOAC and related video series; the exposure to so many content-rich…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/j7p8hqwzxf/c4c1.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ C4C-1</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-03-15</td>
+          <td class="author">Team DOAC</td>
+          <td style="font-size:.8rem">We always talk about the 1%s - how we may small improvements and yesterday, Dom our Assistant Trailer Editor shared this in our 'one-percent' Slack ch…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/hm4ft2anbk/hell%20transition.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ Hell Transition</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-04-14</td>
+          <td class="author">Team DOAC</td>
+          <td style="font-size:.8rem">The winners of last week's competition to win Karen Hao's book are in...  Congratulations  @Stacey Sheppard   @Cecile   @Belinda Nash !  Please share …</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/wyhneimokg/screen%20recording%2020260414%20at%20235103.mov" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ Screen Recording 2026-04-14 at 23.51.03</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-04-26</td>
+          <td class="author">Team DOAC</td>
+          <td style="font-size:.8rem">We've been working with the team at Stan on a few updates to Circle to make this a better place to connect and go deeper:        Social links on profi…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/2mvsbdq18i/summary%20ian%20bremmer.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#F0FDF4;color:#16A34A;font-size:.75rem;font-weight:600;text-decoration:none">Summary: Summary Ian Bremmer</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/fd5ksr7c2o/brief%20dr%20alex%20tatem.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FFF7ED;color:#EA580C;font-size:.75rem;font-weight:600;text-decoration:none">Brief: Brief Dr. Alex Tatem</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/6uhgl7xz45/summary%20dr%20alex%20tatem.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#F0FDF4;color:#16A34A;font-size:.75rem;font-weight:600;text-decoration:none">Summary: Summary Dr. Alex Tatem</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/rzjfyaghn1/brief%20ian%20bremmer.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FFF7ED;color:#EA580C;font-size:.75rem;font-weight:600;text-decoration:none">Brief: Brief Ian Bremmer</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/qlcivdthbx/transcript%20dr%20alex%20tatem.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#EEF2FF;color:#4F46E5;font-size:.75rem;font-weight:600;text-decoration:none">Transcript: Transcript Dr. Alex Tatem</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/ejlf8659c4/transcript%20ian%20bremmer.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#EEF2FF;color:#4F46E5;font-size:.75rem;font-weight:600;text-decoration:none">Transcript: Transcript Ian Bremmer</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-04-30</td>
+          <td class="author">Team DOAC</td>
+          <td style="font-size:.8rem">A 1% from the trailer team on today's episode. They had the option to just let Ben Felix speak about taxes but instead, they created this excel table …</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/idvaer2qmc/broll%206%20l%201.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ BROLL 6 L (1)</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-05-08</td>
+          <td class="author">Linda Kay Gifford; Author of Call It Assault! A childhood sexual assault survivor’s story & guide…</td>
+          <td style="font-size:.8rem">🦋Hi, I’m Linda Kay Gifford, and I thank you so much for all of the information and thought provocation I’ve gotten from listening to you and your gues…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/g8ndo9jfu1/linda%20gifford%20mini%20movie%20v2.mp4" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ Linda Gifford Mini Movie v2</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/3uv1hf4dml/beedefd9c3f74b84359622d7cb86c75d.mov" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FDF2F8;color:#BE185D;font-size:.75rem;font-weight:600;text-decoration:none">▶ beedefd9c3f74b84359622d7cb86c75d</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-05-13</td>
+          <td class="author">Team DOAC</td>
+          <td style="font-size:.8rem">We have had such great guests join us on the show recently for some incredible, thought provoking conversations, including:  Anne Applebaum, whose epi…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/puhtjm6f4l/doac%20summary%20professor%20jiang.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#F0FDF4;color:#16A34A;font-size:.75rem;font-weight:600;text-decoration:none">Summary: Summary Professor Jiang</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/8elkjnawc9/doac%20brief%20scott%20galloway.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FFF7ED;color:#EA580C;font-size:.75rem;font-weight:600;text-decoration:none">Brief: Brief Scott Galloway</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/kbji8tyfpu/doac%20brief%20professor%20jiang.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FFF7ED;color:#EA580C;font-size:.75rem;font-weight:600;text-decoration:none">Brief: Brief Professor Jiang</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/t79bmds4xf/doac%20transcript%20anne%20applebaum.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#EEF2FF;color:#4F46E5;font-size:.75rem;font-weight:600;text-decoration:none">Transcript: Transcript Anne Applebaum</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/tr4o8e3p5l/doac%20transcript%20professor%20jiang.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#EEF2FF;color:#4F46E5;font-size:.75rem;font-weight:600;text-decoration:none">Transcript: Transcript Professor Jiang</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/7pi4u5dlat/doac%20summary%20anne%20applebaum.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#F0FDF4;color:#16A34A;font-size:.75rem;font-weight:600;text-decoration:none">Summary: Summary Anne Applebaum</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/2qfgzyinrj/doac%20transcript%20scott%20galloway.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#EEF2FF;color:#4F46E5;font-size:.75rem;font-weight:600;text-decoration:none">Transcript: Transcript Scott Galloway</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/9aiz7tbv3q/doac%20summary%20scott%20galloway.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#F0FDF4;color:#16A34A;font-size:.75rem;font-weight:600;text-decoration:none">Summary: Summary Scott Galloway</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/urxd436wy1/doac%20brief%20anne%20applebaum.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FFF7ED;color:#EA580C;font-size:.75rem;font-weight:600;text-decoration:none">Brief: Brief Anne Applebaum</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-05-20</td>
+          <td class="author">Team DOAC</td>
+          <td style="font-size:.8rem">Spoiler Alert: In our latest episode, Dr David Unwin revealed the hidden teaspoon of sugar in your everyday food 🤯  As well as working as a GP, helpin…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/64uxij528a/doac%20transcript%20dr%20david%20unwin.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#EEF2FF;color:#4F46E5;font-size:.75rem;font-weight:600;text-decoration:none">Transcript: Transcript Dr. David Unwin</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/mdplhn983r/doac%20brief%20dr%20david%20unwin.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FFF7ED;color:#EA580C;font-size:.75rem;font-weight:600;text-decoration:none">Brief: Brief Dr. David Unwin</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/qoshjerwpl/doac%20summary%20dr%20david%20unwin.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#F0FDF4;color:#16A34A;font-size:.75rem;font-weight:600;text-decoration:none">Summary: Summary Dr. David Unwin</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-05-22</td>
+          <td class="author">Team DOAC</td>
+          <td style="font-size:.8rem">Our recent episode doesn’t just cover physics, it leaves you questioning humanity, time and consciousness itself.  Dr Michio Kaku is a theoretical phy…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/4c8up57gj6/transcript%20dr%20michio%20kaku.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#EEF2FF;color:#4F46E5;font-size:.75rem;font-weight:600;text-decoration:none">Transcript: Transcript Dr Michio Kaku</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/5zrx7lksfg/doac%20brief%20dr%20michio%20kaku.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FFF7ED;color:#EA580C;font-size:.75rem;font-weight:600;text-decoration:none">Brief: Brief Dr Michio Kaku</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/8i57ucfj6s/doac%20summary%20dr%20michio%20kaku%20.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#F0FDF4;color:#16A34A;font-size:.75rem;font-weight:600;text-decoration:none">Summary: Summary Dr Michio Kaku </a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-05-28</td>
+          <td class="author">Team DOAC</td>
+          <td style="font-size:.8rem">This is a whole new side of Bruno Fernandes that you've never seen before...    In this recent episode, his vulnerability sheds light on the mindset t…</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/2qwx4u1j8c/doac%20summary%20bruno%20fernandes.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#F0FDF4;color:#16A34A;font-size:.75rem;font-weight:600;text-decoration:none">Summary: Summary Bruno Fernandes</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/4ytjmplrzw/doac%20brief%20bruno%20fernandes.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FFF7ED;color:#EA580C;font-size:.75rem;font-weight:600;text-decoration:none">Brief: Brief Bruno Fernandes</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/eyw6x4ouit/doac%20transcript%20bruno%20fernandes.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#EEF2FF;color:#4F46E5;font-size:.75rem;font-weight:600;text-decoration:none">Transcript: Transcript Bruno Fernandes</a></td>
+        </tr><tr>
+          <td class="num nowrap">2026-06-10</td>
+          <td class="author">Team DOAC</td>
+          <td style="font-size:.8rem">Did you know that many of the world's leading thinkers are quietly returning to faith?      We were joined by John Lennox last week for a fascinating …</td>
+          <td style="min-width:200px"><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/mdhojytgrs/doac%20summary%20john%20lennox.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#F0FDF4;color:#16A34A;font-size:.75rem;font-weight:600;text-decoration:none">Summary: Summary John Lennox</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/e8my3ln2oq/doac%20transcript%20john%20lennox.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#EEF2FF;color:#4F46E5;font-size:.75rem;font-weight:600;text-decoration:none">Transcript: Transcript John Lennox</a><a href="https://assets.stanwith.me/community/6817/channels/151750/messages/xtc48deqru/doac%20brief%20john%20lennox.pdf" target="_blank" style="display:inline-block;margin:2px;padding:3px 9px;border-radius:12px;background:#FFF7ED;color:#EA580C;font-size:.75rem;font-weight:600;text-decoration:none">Brief: Brief John Lennox</a></td>
+        </tr></tbody>
+  </table>
+  </div>
+
+  <div class="insight" style="margin-top:16px">
+    <strong>Finding:</strong> Multiple members asked in comments where to find transcripts and briefs
+    (David Howell, K.Anderson, Thierry, Paul Camm). The materials are attached as PDFs directly to
+    episode posts in the Episodes channel — but this is not clearly signposted anywhere.
+    Members who don't know to scroll down on an episode post may never discover them.
+  </div>
+</div>
+
+<div class="section" id="appendix">
+  <h2>📋 Appendix — Every Post (84 total, chronological)</h2>
+  <div class="appendix-note">
+    Full post content, author, date, engagement score, category, and sentiment for every post scraped. Click any Post ID to open the original. Content is truncated at 300 characters; visit the original link for full text.
+  </div>
+  
+<div class="table-wrapper"><table class="data-table">
+<thead><tr>
+  <th>ID</th><th>Author</th><th>Content</th><th>Date</th>
+  <th>Likes</th><th>Cmts</th><th>Score</th><th>Type</th><th>Sentiment</th>
+</tr></thead><tbody><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/233019" target="_blank" class="postlink">233019</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">It's here. Our first ever unreleased episode of The Diary Of A CEO exclusively for you, The DOAC Circle. Dr Edward Hallowell is an American psychiatrist, speaker, New York Times best-selling author and podcast host himself. We can't wait to hear what you think!</td>
+      <td class="num nowrap">27 May 2025</td>
+      <td class="num">239</td>
+      <td class="num">100</td>
+      <td class="num"><strong>339</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/257834" target="_blank" class="postlink">257834</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">Whenever Mo Gawdat is on DOAC, I leave thinking differently. When we sat down to talk about AI, the response was huge. And during that conversation we also ended up speaking about happiness. The episode focused on AI so this part didn’t make the final cut. It’s such a valuable moment we've just neve…</td>
+      <td class="num nowrap">09 Jun 2025</td>
+      <td class="num">156</td>
+      <td class="num">51</td>
+      <td class="num"><strong>207</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/295882" target="_blank" class="postlink">295882</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">I shared my uncut conversation with Dr Anna Machin on here last week and some of you asked if you it could go on Spotify so it's now there too (and here to watch). You’ll just need to link your accounts to unlock it using the same email that you use for Spotify. Speaking to Dr Anna really opened my …</td>
+      <td class="num nowrap">03 Jul 2025</td>
+      <td class="num">50</td>
+      <td class="num">23</td>
+      <td class="num"><strong>73</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/311857" target="_blank" class="postlink">311857</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">I’ve seen a lot of the comments on the health debate and it really reminded me why we have the conversations we have - everyone stayed so open. @Sam my team have just added it to Spotify so you can all get it there too 🙏🏾</td>
+      <td class="num nowrap">17 Jul 2025</td>
+      <td class="num">74</td>
+      <td class="num">17</td>
+      <td class="num"><strong>91</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/422269" target="_blank" class="postlink">422269</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">wanna share this with you first - part 2 of the female health debate. Not coming out anywhere else until Monday so let me know what you think 👊🏾</td>
+      <td class="num nowrap">26 Oct 2025</td>
+      <td class="num">73</td>
+      <td class="num">21</td>
+      <td class="num"><strong>94</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/451972" target="_blank" class="postlink">451972</a></td>
+      <td class="author">Lynn Erasmus</td>
+      <td class="content-cell">Feeling grateful today, to have access to technology (to listen to your amazing podcasts) while living in a beautiful place (Scotland), close to the water and mountains and fresh air and water. #blessed</td>
+      <td class="num nowrap">24 Nov 2025</td>
+      <td class="num">2</td>
+      <td class="num">0</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Gratitude / Appreciation</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/464179" target="_blank" class="postlink">464179</a></td>
+      <td class="author">Yurii Lazaruk @ yurii.community 👋</td>
+      <td class="content-cell">Here are my 1-1-1 learnings from the latest episode with Chris Koerner 🤩👇 What is your 1% out of this conversation? Share it in the comments, and let's learn from each other 😉🤓 1 personal story to remember: “The pain of your problem needs to be greater than how much you care about what people think.…</td>
+      <td class="num nowrap">08 Dec 2025</td>
+      <td class="num">5</td>
+      <td class="num">1</td>
+      <td class="num"><strong>6</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/464456" target="_blank" class="postlink">464456</a></td>
+      <td class="author">Sheron Guarnieri</td>
+      <td class="content-cell">Today I am grateful for learning and have access to so many resources.</td>
+      <td class="num nowrap">08 Dec 2025</td>
+      <td class="num">2</td>
+      <td class="num">1</td>
+      <td class="num"><strong>3</strong></td>
+      <td><span class="badge">Gratitude / Appreciation</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/466005" target="_blank" class="postlink">466005</a></td>
+      <td class="author">Frank Olaya</td>
+      <td class="content-cell">Hey guys, first of all thank you DOAC for making such great and inspiring content, and thank you to the whole community for keeping it going with all the amazing support. I am the video editor and content creator for a podcast about business in the travel industry called "Miles &amp; Moments". We la…</td>
+      <td class="num nowrap">10 Dec 2025</td>
+      <td class="num">1</td>
+      <td class="num">0</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Gratitude / Appreciation</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/466893" target="_blank" class="postlink">466893</a></td>
+      <td class="author">Yurii Lazaruk @ yurii.community 👋</td>
+      <td class="content-cell">Here are my 1-1-1 learnings from the latest episode with James Clear (btw, I'm a huge fan of Atomic Habits, and learned already by heart that anything above zero compounds, and you just have to keep going) 💪🤩👇 What is your 1% out of this conversation? Share it in the comments, and let's learn from e…</td>
+      <td class="num nowrap">11 Dec 2025</td>
+      <td class="num">8</td>
+      <td class="num">2</td>
+      <td class="num"><strong>10</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/469371" target="_blank" class="postlink">469371</a></td>
+      <td class="author">Yurii Lazaruk @ yurii.community 👋</td>
+      <td class="content-cell">Here are my 1-1-1 learnings from the latest episode with Alison Wood Brooks 🤩👇 What is your 1% out of this conversation? Share it in the comments, and let's learn from each other 😉🤓 1 personal story to remember: “They’re essentially the same emotion… you just change how you think about it in your mi…</td>
+      <td class="num nowrap">15 Dec 2025</td>
+      <td class="num">6</td>
+      <td class="num">0</td>
+      <td class="num"><strong>6</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/469958" target="_blank" class="postlink">469958</a></td>
+      <td class="author">Sam</td>
+      <td class="content-cell">A bit of a random question for @Steven, but I'm curious! 😅 You've recently updated your tagline on LinkedIn to "Steven.com", yet when you visit that website it is largely blank save for a logo. I guess I just wondered why you'd refer to a blank website, rather than (or at least not as well as) DOAC …</td>
+      <td class="num nowrap">15 Dec 2025</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/472528" target="_blank" class="postlink">472528</a></td>
+      <td class="author">Yurii Lazaruk @ yurii.community 👋</td>
+      <td class="content-cell">Here are my 1-1-1 learnings from the latest episode with Yoshua Bengio 🤩👇 What is your 1% out of this conversation? Share it in the comments, and let's learn from each other 😉🤓 1 personal story to remember: “Yes. I should have seen this coming much earlier, but I didn’t pay much attention to the pot…</td>
+      <td class="num nowrap">18 Dec 2025</td>
+      <td class="num">6</td>
+      <td class="num">0</td>
+      <td class="num"><strong>6</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/475976" target="_blank" class="postlink">475976</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">i've got something for ya that we're not releasing until Friday. everything starts with having a healthy brain so the Christmas episode this year is all about that. i've been through all the episodes where we've spoken about it and found the best moments so you're getting them first. Thank you for a…</td>
+      <td class="num nowrap">24 Dec 2025</td>
+      <td class="num">22</td>
+      <td class="num">11</td>
+      <td class="num"><strong>33</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/486762" target="_blank" class="postlink">486762</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Quitter’s Day is a real thing. The second Friday of January is when most people drop the goals they set with so much energy two weeks ago. This year, that’s today . So we’re doing the opposite. Today we start the 1% Challenge . 90 days. One goal. Small daily proof. We’ve made goal-setting cards you …</td>
+      <td class="num nowrap">10 Jan 2026</td>
+      <td class="num">11</td>
+      <td class="num">9</td>
+      <td class="num"><strong>20</strong></td>
+      <td><span class="badge">Community Challenge / Competition</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/486958" target="_blank" class="postlink">486958</a></td>
+      <td class="author">Hamish Clarke</td>
+      <td class="content-cell">I know this is a long shot, but are there any people in here experienced in building backend payment systems?</td>
+      <td class="num nowrap">10 Jan 2026</td>
+      <td class="num">2</td>
+      <td class="num">6</td>
+      <td class="num"><strong>8</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/491672" target="_blank" class="postlink">491672</a></td>
+      <td class="author">David Box | Founder, Power of Pilgrimage</td>
+      <td class="content-cell">We’re deep in an AI acceleration phase. Large language models are improving weekly. Output is faster. Leverage is real. But here’s the blind spot. AI has never lived a life. It’s never had to make a high-stakes decision while dopamine-fried, sleep-deprived, doom-scrolling at midnight, with real cons…</td>
+      <td class="num nowrap">15 Jan 2026</td>
+      <td class="num">2</td>
+      <td class="num">0</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/493914" target="_blank" class="postlink">493914</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">@Grant Parker just read your message on behind the diary and wanted to let ya know first - it's back tomorrow night. let me know what you think 👊🏾</td>
+      <td class="num nowrap">17 Jan 2026</td>
+      <td class="num">18</td>
+      <td class="num">6</td>
+      <td class="num"><strong>24</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/496516" target="_blank" class="postlink">496516</a></td>
+      <td class="author">Umar Abid (SHADOW)</td>
+      <td class="content-cell">Hi I am wondering if some from DOAC Circle can help me? I am trying to build cv but im uncharted waters. My cv should be done on Monday I was wondering am ok to post a picture to get feedback from this community?</td>
+      <td class="num nowrap">21 Jan 2026</td>
+      <td class="num">2</td>
+      <td class="num">1</td>
+      <td class="num"><strong>3</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/497801" target="_blank" class="postlink">497801</a></td>
+      <td class="author">Daryl Wong</td>
+      <td class="content-cell">Just joined the DOAC Community. I have been following the channel a while back. Love everything that the team have done. Just watched the latest video with Konstantin Kisin.</td>
+      <td class="num nowrap">22 Jan 2026</td>
+      <td class="num">3</td>
+      <td class="num">1</td>
+      <td class="num"><strong>4</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/499047" target="_blank" class="postlink">499047</a></td>
+      <td class="author">Evandro Lagos</td>
+      <td class="content-cell">Grateful for the discipline behind these conversations — depth over noise, and consistency that actually compounds.</td>
+      <td class="num nowrap">23 Jan 2026</td>
+      <td class="num">2</td>
+      <td class="num">0</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Gratitude / Appreciation</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/499143" target="_blank" class="postlink">499143</a></td>
+      <td class="author">Evandro Lagos</td>
+      <td class="content-cell">One thing I keep noticing with these challenges is that most people focus on consistency of output — but the real leverage seems to come from consistency of extraction. Same conversation, same video, same effort… wildly different outcomes depending on what people pull out and compound over time. Cur…</td>
+      <td class="num nowrap">23 Jan 2026</td>
+      <td class="num">4</td>
+      <td class="num">0</td>
+      <td class="num"><strong>4</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/499853" target="_blank" class="postlink">499853</a></td>
+      <td class="author">Kiilian</td>
+      <td class="content-cell">I've written lyrics for songs never to be made for... gosh decades? now. DOAC has helped me to bring my ideas together and encouraged me to use the tools available, to finally produce and release an album. It wasn't easy and I thought I might never reach here, but I did and I'm happy with the result…</td>
+      <td class="num nowrap">24 Jan 2026</td>
+      <td class="num">6</td>
+      <td class="num">1</td>
+      <td class="num"><strong>7</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/499925" target="_blank" class="postlink">499925</a></td>
+      <td class="author">Umar Abid (SHADOW)</td>
+      <td class="content-cell">@Steven Here is my new cv can i ask what improvements should i make? Can your team also give feedback. This open to this community to. I need feedback before i start looking for full time job.</td>
+      <td class="num nowrap">25 Jan 2026</td>
+      <td class="num">0</td>
+      <td class="num">5</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/511012" target="_blank" class="postlink">511012</a></td>
+      <td class="author">David Box | Founder, Power of Pilgrimage</td>
+      <td class="content-cell">Has anyone here - fans of Steven - started hearing that people are “going off” him. I have promoted Steven endlessly. However, of late and number of people have said that they used to like DOAC, but not now. They feel things are too salesy/ pushing $$ a bit to hard over content. Maybe also - some ha…</td>
+      <td class="num nowrap">04 Feb 2026</td>
+      <td class="num">4</td>
+      <td class="num">3</td>
+      <td class="num"><strong>7</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/514160" target="_blank" class="postlink">514160</a></td>
+      <td class="author">Kirsten Timmer</td>
+      <td class="content-cell">Hey DOAC Team and Steven Please invite Florian Homm! It's about the Elite... He was in a MK-ULTRA program. Ex-Milliardär: Die Weltverschwörung ist real (Florian Homm): https://www.youtube.com/watch?v=mHtI3S1z3Kw UND Florian Homm &amp; Kate über MK-ULTRA, Eliteprogramme und Trauma: https://www.youtub…</td>
+      <td class="num nowrap">07 Feb 2026</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Guest Suggestion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/521302" target="_blank" class="postlink">521302</a></td>
+      <td class="author">Kurt Smith</td>
+      <td class="content-cell">Hi Steven, First, Thank You I've been a kid in a candy store watching all the DOAC and related video series; the exposure to so many content-rich sources of information is invaluable! Question I am wondering if you can help with the content you have done. I'll be 60 in August, and I'm looking to res…</td>
+      <td class="num nowrap">13 Feb 2026</td>
+      <td class="num">2</td>
+      <td class="num">0</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/536308" target="_blank" class="postlink">536308</a></td>
+      <td class="author">Steven</td>
+      <td class="content-cell">wanna read my new book before anyone else?? here ya go. I wanna know what you think... https://link.thediaryofaceo.com/CmCLPDo</td>
+      <td class="num nowrap">20 Feb 2026</td>
+      <td class="num">66</td>
+      <td class="num">25</td>
+      <td class="num"><strong>91</strong></td>
+      <td><span class="badge">Exclusive / Early Access</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/555754" target="_blank" class="postlink">555754</a></td>
+      <td class="author">Umar Abid (SHADOW)</td>
+      <td class="content-cell">Have a look at video called Iran, The Last Domino In The New World Order by Andrei Jikh this makes more sense why they went to war @Steven please see this video is very different. I now i should bring this topic up but this video is different. Can you get Andrei Jikh on the pocast?</td>
+      <td class="num nowrap">05 Mar 2026</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/566207" target="_blank" class="postlink">566207</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">We always talk about the 1%s - how we may small improvements and yesterday, Dom our Assistant Trailer Editor shared this in our 'one-percent' Slack channel. The brief: make it look like Steven had walked into hell with fire rising around him, consuming the frame before the cut to Wesley landed clean…</td>
+      <td class="num nowrap">15 Mar 2026</td>
+      <td class="num">11</td>
+      <td class="num">8</td>
+      <td class="num"><strong>19</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/588284" target="_blank" class="postlink">588284</a></td>
+      <td class="author">The Weird Canadian - Cody Johnston</td>
+      <td class="content-cell">I just want to give a big thank you to Steven and the DOAC team. I really appreciate that you guys interviewing Pierre Poilievre. It's hard to state how Canada has been over the past little bit, and Pierre has been demonized for a lot of things that Trump has done. Our current government is taking a…</td>
+      <td class="num nowrap">02 Apr 2026</td>
+      <td class="num">2</td>
+      <td class="num">3</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">Gratitude / Appreciation</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/593711" target="_blank" class="postlink">593711</a></td>
+      <td class="author">Jason Trindade (AI OS)</td>
+      <td class="content-cell">I posted this on Linked In today. Its worth a read. I faced numerous challenges with Cursor and its Composer and pushed it past its capabilities. When systems start lying to you and fabricating truth around critical processes that is a problem. https://www.linkedin.com/pulse/cursor-maps-ai-you-get-c…</td>
+      <td class="num nowrap">09 Apr 2026</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/594436" target="_blank" class="postlink">594436</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Is anyone in Circle a founder based in Frankfurt?? 👀</td>
+      <td class="num nowrap">09 Apr 2026</td>
+      <td class="num">2</td>
+      <td class="num">3</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/594771" target="_blank" class="postlink">594771</a></td>
+      <td class="author">Peter Lawless</td>
+      <td class="content-cell">I have immense gratitude for the way I am writing this post. I am not typing it. I am using Wispr Flow, which was suggested by Steven in one of his adverts. Oh my goodness, this is the most amazing thing. I am just holding my fingers down and I am just talking in a normal voice, and whatever appears…</td>
+      <td class="num nowrap">10 Apr 2026</td>
+      <td class="num">3</td>
+      <td class="num">2</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">Gratitude / Appreciation</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/598339" target="_blank" class="postlink">598339</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">The winners of last week's competition to win Karen Hao's book are in... Congratulations @Stacey Sheppard @Cecile @Belinda Nash ! Please share your address to inside@doaccircle.com and we'll get your books in the post 🚀 Thank you all so much for entering - keep an eye out...more competitions coming …</td>
+      <td class="num nowrap">14 Apr 2026</td>
+      <td class="num">14</td>
+      <td class="num">3</td>
+      <td class="num"><strong>17</strong></td>
+      <td><span class="badge">Community Challenge / Competition</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/599113" target="_blank" class="postlink">599113</a></td>
+      <td class="author">Emily Clare</td>
+      <td class="content-cell">Listening to the AI episode with Karen Hao. I can confidently say that bad AI customer service is very obvious. Looking at Vinted customer service and the groups/Reddit is testament to how harmful and poor AI can be. Good AI can be incredible. I think it’s a great tool to complement work and does ha…</td>
+      <td class="num nowrap">15 Apr 2026</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/602057" target="_blank" class="postlink">602057</a></td>
+      <td class="author">Philip Allen</td>
+      <td class="content-cell">Hi Everyone, I’m the founder of a small digital consultancy based in Perth, Western Australia called Dapth . We work across digital strategy, design and delivery, and I’m currently exploring opportunities for investment to support expansion across Australia and the APAC region. Diary of a CEO has be…</td>
+      <td class="num nowrap">20 Apr 2026</td>
+      <td class="num">5</td>
+      <td class="num">2</td>
+      <td class="num"><strong>7</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/602076" target="_blank" class="postlink">602076</a></td>
+      <td class="author">Emily Clare</td>
+      <td class="content-cell">What is everyone’s top one (or 3) episodes and why? The episode with Jocko Willink is by far one of my favourite episodes and the only one I have listened to at least 3 (probably more) times. I actually actively avoid war and political talk but the takeaways are great and definitely lit a fire in me…</td>
+      <td class="num nowrap">20 Apr 2026</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/604948" target="_blank" class="postlink">604948</a></td>
+      <td class="author">Grace Ratliff</td>
+      <td class="content-cell">Hi! Grace here, from Tennessee. I'm Head of Operations for three brands in the longevity and regenerative medicine space. I work alongside physicians and formulators building products around peptide therapy, the 16 hallmarks of aging, and what's actually possible when science meets execution. Before…</td>
+      <td class="num nowrap">23 Apr 2026</td>
+      <td class="num">11</td>
+      <td class="num">3</td>
+      <td class="num"><strong>14</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/607088" target="_blank" class="postlink">607088</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">We've been working with the team at Stan on a few updates to Circle to make this a better place to connect and go deeper: Social links on profiles: We’ve heard that everyone is looking more ways to connect with one another - you can now add your social media account URLs to your member profile. To a…</td>
+      <td class="num nowrap">26 Apr 2026</td>
+      <td class="num">4</td>
+      <td class="num">3</td>
+      <td class="num"><strong>7</strong></td>
+      <td><span class="badge">Platform / Community Update</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/610754" target="_blank" class="postlink">610754</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">A 1% from the trailer team on today's episode. They had the option to just let Ben Felix speak about taxes but instead, they created this excel table to bring to life what he was explaining. The power of showing vs. only telling 🙏 What 1% have you obsessed over the week??</td>
+      <td class="num nowrap">30 Apr 2026</td>
+      <td class="num">10</td>
+      <td class="num">1</td>
+      <td class="num"><strong>11</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/611524" target="_blank" class="postlink">611524</a></td>
+      <td class="author">Oscar Benitez</td>
+      <td class="content-cell">Hey, I just wanted to point out that in the recent episode of the Diary of a CEO with Ben Felix, for some reason the setup in the studio seems to look a lot better. I don't know if it's the lighting, the depth, or a different positioning of the structure within it. I just want to congratulate the te…</td>
+      <td class="num nowrap">01 May 2026</td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/614428" target="_blank" class="postlink">614428</a></td>
+      <td class="author">David Howell</td>
+      <td class="content-cell">Where are the transcripts for the various episodes? Looking for the Ben Felix transcript, as well as the papers that he referred to, particularly on asset allocation and the wisdom (or lack thereof) of covered calls.</td>
+      <td class="num nowrap">05 May 2026</td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/616714" target="_blank" class="postlink">616714</a></td>
+      <td class="author">Justin Treen</td>
+      <td class="content-cell">I'm Justin, a Brit software engineer inflicting my opinions on the USA for 25 ish years, largely without apology. Self-taught from a BBC Micro, 30+ years building things in various languages. Currently building an AI-powered weapon detection system for schools, because while politicians argue about …</td>
+      <td class="num nowrap">08 May 2026</td>
+      <td class="num">4</td>
+      <td class="num">1</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/617337" target="_blank" class="postlink">617337</a></td>
+      <td class="author">Linda Kay Gifford; Author of Call It Assault! A childhood sexual assault survivor’s story & guide…</td>
+      <td class="content-cell">🦋Hi, I’m Linda Kay Gifford, and I thank you so much for all of the information and thought provocation I’ve gotten from listening to you and your guests over the years! I’m a Survivor of seven years of CSA, now a cPTSS/D NLP. I founded The SWEET Survivor Resource Group and SWEET Hero Action Teams in…</td>
+      <td class="num nowrap">08 May 2026</td>
+      <td class="num">4</td>
+      <td class="num">0</td>
+      <td class="num"><strong>4</strong></td>
+      <td><span class="badge">General Discussion</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/617619" target="_blank" class="postlink">617619</a></td>
+      <td class="author">K.Anderson</td>
+      <td class="content-cell">Where can I find the summary, bio, transcript for the Scott Galloway episode?</td>
+      <td class="num nowrap">09 May 2026</td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/617656" target="_blank" class="postlink">617656</a></td>
+      <td class="author">Ljupka Pavlova</td>
+      <td class="content-cell">is anyone here interested in pharmacy founders and investors?</td>
+      <td class="num nowrap">09 May 2026</td>
+      <td class="num">0</td>
+      <td class="num">2</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/617677" target="_blank" class="postlink">617677</a></td>
+      <td class="author">Martin Piskoric | Founder, Recalib</td>
+      <td class="content-cell">Hi everyone! Martin here, joining from Croatia. Happy to be part of the Circle. I’ve followed Diary of a CEO because it brings together many things I care about: entrepreneurship, health, psychology, AI, and the very human reality of trying to build something meaningful without losing yourself along…</td>
+      <td class="num nowrap">09 May 2026</td>
+      <td class="num">4</td>
+      <td class="num">1</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/617750" target="_blank" class="postlink">617750</a></td>
+      <td class="author">Sven Erdtmann</td>
+      <td class="content-cell">Hi everyone, I’m Sven, joining from Germany. I’m a project manager by profession, but at the heart of it, I think I’ve always been driven by the same thing: making things better. Over time, I turned that passion into my profession. I enjoy bringing structure to ideas, helping things move forward, an…</td>
+      <td class="num nowrap">09 May 2026</td>
+      <td class="num">7</td>
+      <td class="num">1</td>
+      <td class="num"><strong>8</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/618102" target="_blank" class="postlink">618102</a></td>
+      <td class="author">Tamara</td>
+      <td class="content-cell">I’m trying to ensure my subscription is canceled. I sent an email in March to inside@doaccircle.com but received no response. I’ve tried logging onto Stan via the website, but it says I don’t have an account. Can someone please refer me to the process to ensure my subscription is canceled? it’s unfo…</td>
+      <td class="num nowrap">10 May 2026</td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/618634" target="_blank" class="postlink">618634</a></td>
+      <td class="author">Max</td>
+      <td class="content-cell">@Steven and team DOAC thanks for your great show and incredible list of guests. It’s always a pleasure to watch and get insight is such an important and different aspect of life. Especially big thanks for Chase Hughes. I wonder do you know someone who is work on geriatric care. Any person to follow.…</td>
+      <td class="num nowrap">11 May 2026</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Gratitude / Appreciation</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/619548" target="_blank" class="postlink">619548</a></td>
+      <td class="author">Zenda</td>
+      <td class="content-cell">Dear Team I am big fan from Sydney Australia I know this is a left field question You have access to the greatest medical and AI minds I need to find frail Ann a treatment or her aggressive lymphoma based on genetic samples and known drugs We dont have much time In her lifetime Ann has given allot t…</td>
+      <td class="num nowrap">12 May 2026</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/620713" target="_blank" class="postlink">620713</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">We have had such great guests join us on the show recently for some incredible, thought provoking conversations, including: Anne Applebaum, whose episode will definitely make you think differently about the world around you. Professor Jiang, whose episode will guide you if you’ve been feeling uncert…</td>
+      <td class="num nowrap">13 May 2026</td>
+      <td class="num">5</td>
+      <td class="num">1</td>
+      <td class="num"><strong>6</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/621919" target="_blank" class="postlink">621919</a></td>
+      <td class="author">Angie Nicewander</td>
+      <td class="content-cell">Hi everyone, I’m Angie. I’m an ex-Navy Engineman turned Principal Architect, and I’ve been reflecting on a recurring theme in Steven’s episodes: the vulnerability of the individual in the face of massive systems. In the Navy, I learned that if the main engine fails, the mission ends. In our current …</td>
+      <td class="num nowrap">14 May 2026</td>
+      <td class="num">4</td>
+      <td class="num">1</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/623658" target="_blank" class="postlink">623658</a></td>
+      <td class="author">The Weird Canadian - Cody Johnston</td>
+      <td class="content-cell">Hey Steven, have you ever considered do an episode on the Privacy problem? I think this is a big issue but I know you follow your curiosity and wonder if you think about it</td>
+      <td class="num nowrap">17 May 2026</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Guest Suggestion</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/623814" target="_blank" class="postlink">623814</a></td>
+      <td class="author">Cameron Geller</td>
+      <td class="content-cell">Hello everyone, I'm excited to introduce myself as a new community member. My name is Cameron, and I expect to complete my PhD within the next three to six months, focusing on cancer research and exploring innovative treatment methods. While my primary aim is to move into the pharmaceutical industry…</td>
+      <td class="num nowrap">17 May 2026</td>
+      <td class="num">3</td>
+      <td class="num">2</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/624218" target="_blank" class="postlink">624218</a></td>
+      <td class="author">Jennifer Edwards</td>
+      <td class="content-cell">Heya DOACers! I'm Jen, and it's my birthday today! 🎉 I thought what a great day to make some new friends! Is there anyone from Leeds in the UK in here, out of interest? Thanks Steven (and the team) for what you do, I am a big fan and nearly watched every episode! Such great content and guests, and l…</td>
+      <td class="num nowrap">18 May 2026</td>
+      <td class="num">2</td>
+      <td class="num">2</td>
+      <td class="num"><strong>4</strong></td>
+      <td><span class="badge">Member Introduction</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/624863" target="_blank" class="postlink">624863</a></td>
+      <td class="author">Connie Anglada</td>
+      <td class="content-cell">Hello Steven, I’ve really been appreciating your recent episodes on health and wellness. Thank you for putting out such informative content. I wanted to ask whether you’ve ever considered interviewing Dr. Eric Berg. From my personal experience, during COVID I dealt with several health issues that we…</td>
+      <td class="num nowrap">19 May 2026</td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/625778" target="_blank" class="postlink">625778</a></td>
+      <td class="author">Alan Edwards</td>
+      <td class="content-cell">After hearing the interview with Dr Unwin, I thought interviewing Cyrus Khambatta PhD (co-author of Mastering Diabetes) would be a good interview.</td>
+      <td class="num nowrap">20 May 2026</td>
+      <td class="num">0</td>
+      <td class="num">1</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Guest Suggestion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/625853" target="_blank" class="postlink">625853</a></td>
+      <td class="author">Steve Reischl</td>
+      <td class="content-cell">Would you consider an interview with Robert F. Kennedy Jr. about what many families believe is a hidden global epidemic — chronic illness, autism, environmental exposure, food quality, and the financial collapse many special-needs families face every day? The CDC’s autism numbers have continued risi…</td>
+      <td class="num nowrap">20 May 2026</td>
+      <td class="num">4</td>
+      <td class="num">6</td>
+      <td class="num"><strong>10</strong></td>
+      <td><span class="badge">Guest Suggestion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/625868" target="_blank" class="postlink">625868</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Spoiler Alert: In our latest episode, Dr David Unwin revealed the hidden teaspoon of sugar in your everyday food 🤯 As well as working as a GP, helping patients improve conditions like type 2 diabetes through changes in nutrition and lifestyle, Dr David’s work also challenges assumptions around food …</td>
+      <td class="num nowrap">20 May 2026</td>
+      <td class="num">8</td>
+      <td class="num">3</td>
+      <td class="num"><strong>11</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/627021" target="_blank" class="postlink">627021</a></td>
+      <td class="author">Damiano Pieters</td>
+      <td class="content-cell">Hi DOAC-team, Throwing this out there because I think it's a great fit for the show right now. Martijn Lampert is Co-founder and Research Director at Glocalities — a values research program running across 32 countries, 230,000+ respondents founded on 30 years of data. He's a researcher who's been bu…</td>
+      <td class="num nowrap">21 May 2026</td>
+      <td class="num">1</td>
+      <td class="num">2</td>
+      <td class="num"><strong>3</strong></td>
+      <td><span class="badge">Guest Suggestion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/627459" target="_blank" class="postlink">627459</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Our recent episode doesn’t just cover physics, it leaves you questioning humanity, time and consciousness itself. Dr Michio Kaku is a theoretical physicist, futurist and one of the scientists behind String Theory, who has spent more than 70 years studying the universe 🤯 This conversation covered eve…</td>
+      <td class="num nowrap">22 May 2026</td>
+      <td class="num">4</td>
+      <td class="num">3</td>
+      <td class="num"><strong>7</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/627756" target="_blank" class="postlink">627756</a></td>
+      <td class="author">Hamish Clarke</td>
+      <td class="content-cell">David Attenborough Before it’s too late 🙏</td>
+      <td class="num nowrap">22 May 2026</td>
+      <td class="num">7</td>
+      <td class="num">1</td>
+      <td class="num"><strong>8</strong></td>
+      <td><span class="badge">Guest Suggestion</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/629560" target="_blank" class="postlink">629560</a></td>
+      <td class="author">mel</td>
+      <td class="content-cell">Thank you to the DOAC team for the insights I've gained during my time as a circle member it's been a pleasure to feel a tiny part of something. As a DOAC fan following on multiple platforms and weighing up the cost of the subscriptions I've come to the conclusion I cannot justify the cost. I hope t…</td>
+      <td class="num nowrap">26 May 2026</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Gratitude / Appreciation</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/630477" target="_blank" class="postlink">630477</a></td>
+      <td class="author">Luis Mojica</td>
+      <td class="content-cell">This is why Steven's brain doesn't always work: he's running on adrenaline. I'm a nutritionist and trauma therapist who specializes in how food increases and decreases stress hormones. In the recent fatty liver episode, Steven asks why he is more cognitively clear some days than others even though h…</td>
+      <td class="num nowrap">27 May 2026</td>
+      <td class="num">1</td>
+      <td class="num">2</td>
+      <td class="num"><strong>3</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/630890" target="_blank" class="postlink">630890</a></td>
+      <td class="author">Lanna van der Velden</td>
+      <td class="content-cell">Ky Dickens has an incredible view of consciousness, through the lens of Autism. I'd love to see Steven and Ky at the round table :)</td>
+      <td class="num nowrap">27 May 2026</td>
+      <td class="num">1</td>
+      <td class="num">3</td>
+      <td class="num"><strong>4</strong></td>
+      <td><span class="badge">Guest Suggestion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/631186" target="_blank" class="postlink">631186</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">This is a whole new side of Bruno Fernandes that you've never seen before... In this recent episode, his vulnerability sheds light on the mindset that shaped one of the most resilient athletes in the world of football. Whether you’re a football fan or not, there’s so much to learn from this conversa…</td>
+      <td class="num nowrap">28 May 2026</td>
+      <td class="num">3</td>
+      <td class="num">0</td>
+      <td class="num"><strong>3</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/632356" target="_blank" class="postlink">632356</a></td>
+      <td class="author">Sam Stevens</td>
+      <td class="content-cell">Hi team, firstly I want to say that I’m really glad you brought Prof. Jiang to the table (I was waiting a while for it!). I would also love to understand the framework you use to select your guests. I’m certain that Steven is still involved in the process but also, there’s a clear pattern and criter…</td>
+      <td class="num nowrap">29 May 2026</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/632913" target="_blank" class="postlink">632913</a></td>
+      <td class="author">Angela Allen</td>
+      <td class="content-cell">Totally agree with the request to get Barbara O'Neill on the show! Also, I may be missing it (if it's here somewhere), but I'd love to have a list of all the podcasts in one place without requiring me to doom scroll. I know there are "members only" podcasts available here - and it's one of the reaso…</td>
+      <td class="num nowrap">31 May 2026</td>
+      <td class="num">2</td>
+      <td class="num">1</td>
+      <td class="num"><strong>3</strong></td>
+      <td><span class="badge">Guest Suggestion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/632915" target="_blank" class="postlink">632915</a></td>
+      <td class="author">Angela Allen</td>
+      <td class="content-cell">Check the "think like a ceo" link in the sidebar. The IP address isn't resolving for me (and please just delete this note after you read it -- I didn't see another way to reach out to the team.)</td>
+      <td class="num nowrap">31 May 2026</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Question / Help Request</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/638036" target="_blank" class="postlink">638036</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Who would you LOVE to see on The Diary OF A CEO? 👀 You guys are brilliant at giving us podcast guest suggestions, so we’d love to hear more! Let us know below who you want to hear on the podcast, which topics you’d want them to cover, and even what questions you would love to ask them if you had the…</td>
+      <td class="num nowrap">06 Jun 2026</td>
+      <td class="num">1</td>
+      <td class="num">8</td>
+      <td class="num"><strong>9</strong></td>
+      <td><span class="badge">Community Challenge / Competition</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/638037" target="_blank" class="postlink">638037</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Let’s play a game called the 1% 👀 If you’ve been a fan of DOAC for a while, you’ll know that using the 1% principle is how we evolve as a team; constantly looking for the 1% improvement to push the needle forward. ​ We want to set you a challenge to find a way to apply the 1% principle to your life …</td>
+      <td class="num nowrap">07 Jun 2026</td>
+      <td class="num">1</td>
+      <td class="num">8</td>
+      <td class="num"><strong>9</strong></td>
+      <td><span class="badge">Community Challenge / Competition</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/638950" target="_blank" class="postlink">638950</a></td>
+      <td class="author">Ray Camrass</td>
+      <td class="content-cell">I think that your brain is a function of your consciousness not vocal-versa</td>
+      <td class="num nowrap">07 Jun 2026</td>
+      <td class="num">1</td>
+      <td class="num">0</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#94A3B8;font-weight:600">Neutral</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/639555" target="_blank" class="postlink">639555</a></td>
+      <td class="author">The Weird Canadian - Cody Johnston</td>
+      <td class="content-cell">I was listening to today's podcast with Daniel Priestley and Nick Hanauer. And I just wanted to share a little bit of information I found in terms of how to kind of give wealth back to the people. I present universal basic ownership. This isn't my concept. This is just a breakdown of it. I think thi…</td>
+      <td class="num nowrap">08 Jun 2026</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/639924" target="_blank" class="postlink">639924</a></td>
+      <td class="author">Dana Betsch</td>
+      <td class="content-cell">Love this... great idea.</td>
+      <td class="num nowrap">08 Jun 2026</td>
+      <td class="num">1</td>
+      <td class="num">0</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/640226" target="_blank" class="postlink">640226</a></td>
+      <td class="author">Davit Jimsheleishvili</td>
+      <td class="content-cell">Just listened Anne Applebaum full interview and remained disappointed. A person with such a superficial thinking and such arrogant manner to touch deep subjects like principles of the universe without even understanding what she is talking about like inevitability for example. How even she got any p…</td>
+      <td class="num nowrap">08 Jun 2026</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#EF4444;font-weight:600">Negative</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/640406" target="_blank" class="postlink">640406</a></td>
+      <td class="author">Sigurdur Sigurdsson</td>
+      <td class="content-cell">Hi everyone, Sigurdur here, joining from Reykjavík, Iceland. I run Velora, a digital marketing and AI consultancy, and over the years I've worked with more than 100 clients and guest lectured on marketing and AI at the university level here in Iceland. Lately I've been thinking of shifting from sell…</td>
+      <td class="num nowrap">09 Jun 2026</td>
+      <td class="num">1</td>
+      <td class="num">2</td>
+      <td class="num"><strong>3</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/640680" target="_blank" class="postlink">640680</a></td>
+      <td class="author">Georg Hildebrandt</td>
+      <td class="content-cell">Hi everyone, I’m Georg. I’m 26, currently based in Germany, and navigating a pretty massive transition in my life. For the last 8 years, my path has been focused on Transportation Interior Design. A linear and extremely competitive career path. Yet I realized that this is not the future I want, espe…</td>
+      <td class="num nowrap">09 Jun 2026</td>
+      <td class="num">2</td>
+      <td class="num">3</td>
+      <td class="num"><strong>5</strong></td>
+      <td><span class="badge">General Discussion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/641730" target="_blank" class="postlink">641730</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Did you know that many of the world's leading thinkers are quietly returning to faith? We were joined by John Lennox last week for a fascinating conversation, not just about religion but about how AI is making every one of us ask deeper questions. You don’t need to share this belief to learn from th…</td>
+      <td class="num nowrap">10 Jun 2026</td>
+      <td class="num">5</td>
+      <td class="num">1</td>
+      <td class="num"><strong>6</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/642557" target="_blank" class="postlink">642557</a></td>
+      <td class="author">Alan</td>
+      <td class="content-cell">My take on the June 8 Emergency Debate episode is that these guys are the "fish that can't see the water", as Nick said near the end. Their ideas fix the issues in their realm but not the system. I felt Nick's points were broader, I liked Daniel's points too, but I'm going to focus on Nick. Overall,…</td>
+      <td class="num nowrap">11 Jun 2026</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/642634" target="_blank" class="postlink">642634</a></td>
+      <td class="author">Team DOAC</td>
+      <td class="content-cell">Today marked a milestone at The Diary of a CEO... We featured the first full skeleton on set! 🤯 Fun fact: the number of full skeletons in London is at an all time low because Pirates Of The Caribbean is shooting its latest installation here and using them all. So after the DOAC recording, this one i…</td>
+      <td class="num nowrap">11 Jun 2026</td>
+      <td class="num">2</td>
+      <td class="num">0</td>
+      <td class="num"><strong>2</strong></td>
+      <td><span class="badge">Episode Highlight / Summary</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/642990" target="_blank" class="postlink">642990</a></td>
+      <td class="author">Hamish Clarke</td>
+      <td class="content-cell">After listening to a recent podcast, I noticed you said China doesn’t care about pollution. Looking at most of the products I’ve owned over the past 30 years, they mainly have one thing in common: MADE IN CHINA The world has become naive about consumption, believing we’re “green” simply because we n…</td>
+      <td class="num nowrap">11 Jun 2026</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><strong>0</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr><tr>
+      <td><a href="https://community.stan.store/doaccircle/post/643281" target="_blank" class="postlink">643281</a></td>
+      <td class="author">Angela McLean</td>
+      <td class="content-cell">I've been listening to The Diary of a CEO for quite some time, and one of the topics that keeps drawing me back is AI. I've heard the optimistic arguments. I've heard the doomsday arguments. I've heard discussions about jobs, productivity, AGI, regulation and existential risk. What fascinates me is …</td>
+      <td class="num nowrap">12 Jun 2026</td>
+      <td class="num">1</td>
+      <td class="num">0</td>
+      <td class="num"><strong>1</strong></td>
+      <td><span class="badge">Commentary / Opinion</span></td>
+      <td class="num" style="color:#22C55E;font-weight:600">Positive</td>
+    </tr></tbody></table></div>
+</div>
+
+</div><!-- /container -->
+<div style="text-align:center;padding:24px;color:#9CA3AF;font-size:.82rem">
+  DOAC Circle · Community Scraper &amp; Analyser · Data: 2026-06-12 15:32 UTC
+</div>
+</body></html>
